@@ -36,15 +36,6 @@
                     }
                 }
             },
-            "HTMLScriptElement": {
-                "properties": {
-                    "property": {
-                        // Trusted Types redeclares it as nullable, which conflicts with
-                        // Element's non-nullable getter; inherit Element's accessors instead.
-                        "textContent": null
-                    }
-                }
-            },
             "IntersectionObserverEntry": {
                 "constructor": null // WebKit-only as of 2024-07
             },
@@ -157,8 +148,7 @@
                         "image": null,
                         "navigate": null, // WebKit only as of 2025-08
                         "renotify": null,
-                        "timestamp": null,
-                        "vibrate": null
+                        "timestamp": null
                     }
                 }
             },

@@ -70,10 +70,7 @@ export const isBaselineCut: boolean = baselineTarget !== null;
  * them would leak a non-Baseline interface (with its constructor) into every
  * cut.
  */
-export const fullLibOnlyKeepAlive: ReadonlySet<string> = new Set([
-  // BCD 8.1.8+: Chrome exposes it only as webkitSpeechGrammar.
-  "SpeechGrammar",
-]);
+export const fullLibOnlyKeepAlive: ReadonlySet<string> = new Set<string>([]);
 
 // `compute-baseline` resolves the same @mdn/browser-compat-data copy this
 // project already loads (node dedupes the JSON module), so the dates here are

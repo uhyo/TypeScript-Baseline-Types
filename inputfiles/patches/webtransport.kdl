@@ -48,11 +48,22 @@ interface WebTransportDatagramDuplexStream {
   // https://github.com/w3c/webtransport/pull/735 removed these but browsers still have them
   property incomingHighWaterMark type=long mdnUrl="https://developer.mozilla.org/docs/Web/API/WebTransportDatagramDuplexStream/incomingHighWaterMark"
   property outgoingHighWaterMark type=long mdnUrl="https://developer.mozilla.org/docs/Web/API/WebTransportDatagramDuplexStream/outgoingHighWaterMark"
+
+  // https://github.com/w3c/webtransport/pull/813 made it non-nullable but browsers still return null by default
+  property outgoingMaxAge {
+    type nullable=#true
+  }
 }
 
+interface WebTransportDatagramsWritable extends=WritableStream<BufferSource>
+
 // transferable only on WebKit as of 2026-03
-interface WebTransportReceiveStream transferable=#false
-interface WebTransportSendStream transferable=#false {
+interface WebTransportReceiveStream transferable=#false {
+  extends {
+    type Uint8Array
+  }
+}
+interface WebTransportSendStream extends=WritableStream<BufferSource> transferable=#false {
   // No implementation as of 2026-03.
   // This one overrides the inherited getWriter and BCD doesn't have data about inheritance.
   // https://github.com/mdn/browser-compat-data/issues/29152
