@@ -10,6 +10,18 @@ for changes to the build pipeline itself.
 
 ## Unreleased
 
+- **Fix: a cut no longer keeps non-Baseline types that only an unused
+  dictionary refers to.** The reference closure treated every dictionary,
+  typedef and callback as a live reference, even ones the cut never emits.
+  So an interface named only by such a value type was kept as a type-only
+  shell, and so were the value types reachable from it. Example: the 2022 cut
+  carried `RTCIceCandidatePair` (named by the unused
+  `RTCIceCandidatePairEventInit`). The closure now follows a value type only
+  once something emitted reaches it, the same rule the emitter uses. This
+  drops roughly 85 to 120 unused declarations per cut, such as the WebGPU
+  object types, `AudioData`, `ClipboardItem`, `URLPattern` and the WebXR space
+  types. `Transferable` loses `AudioData` and `MediaStreamTrackHandle` in the
+  cuts where they aren't Baseline. Full (non-cut) builds are unaffected.
 - **Fix: a cut no longer force-emits value types that nothing references.**
   Dictionaries, enums, and typedefs named in the manual input files are kept
   in every scope of a cut so that references hidden inside raw signature

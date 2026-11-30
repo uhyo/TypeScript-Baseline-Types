@@ -225,10 +225,16 @@ async function emitDom() {
     // Keep the cut referentially closed: don't remove interfaces that surviving
     // APIs still reference, including types pulled in by the manual input files
     // that are merged below.
+    // Value types are followed only when reachable, mirroring what the
+    // emitter keeps; knownTypes.json names are always emitted, so they count
+    // as reached.
+    const knownTypesForClosure: Record<string, string[]> =
+      await readInputJSON("knownTypes.json");
     ({ stillRemoved: baselineStillRemoved } = applyReferenceClosure(
       webidl,
       removalData,
       manualInputs,
+      Object.values(knownTypesForClosure).flat(),
     ));
   }
   webidl = merge(webidl, removalData);

@@ -487,6 +487,7 @@ function computeResurrected(
   removalData: Browser.WebIdl,
   removedNames: Set<string>,
   extraReferenceSources: unknown[],
+  knownValueTypes: Iterable<string>,
 ): Set<string> {
   const removalInterfaces = removalData.interfaces?.interface ?? {};
   const fullInterfaces = webidl.interfaces?.interface ?? {};
@@ -500,25 +501,48 @@ function computeResurrected(
       queue.push(name);
     }
   };
+  // Value types (dictionaries, typedefs, callbacks) are never baseline-removed,
+  // but the emitter keeps only the ones reachable from an emitted interface or
+  // namespace, or forced by knownTypes.json (see expose.ts). So a value type
+  // anchors its references only once it is itself reached. A dictionary the
+  // cut never emits (e.g. RTCIceCandidatePairEventInit, whose only user is a
+  // non-Baseline event) must not resurrect the interfaces it names.
+  const valueDefs = new Map<string, unknown>();
+  for (const def of Object.values(webidl.dictionaries?.dictionary ?? {})) {
+    valueDefs.set(def.name, def);
+  }
+  for (const def of webidl.typedefs?.typedef ?? []) {
+    valueDefs.set(def.name, def);
+  }
+  for (const def of Object.values(
+    webidl.callbackFunctions?.callbackFunction ?? {},
+  )) {
+    valueDefs.set(def.name, def);
+  }
+  for (const def of Object.values(webidl.callbackInterfaces?.interface ?? {})) {
+    valueDefs.set(def.name, def);
+  }
+
   const consider = (references: string[]) => {
-    for (const reference of references) {
+    const pending = [...references];
+    while (pending.length) {
+      const reference = pending.pop()!;
       if (seen.has(reference)) {
         continue;
       }
       seen.add(reference);
       if (removedNames.has(reference)) {
         resurrect(reference);
+      } else if (valueDefs.has(reference)) {
+        pending.push(...collectTypeReferences(valueDefs.get(reference)));
       }
     }
   };
   const eventTypesOf = (name: string): string[] =>
     webidl.events?.get(name) ? [...webidl.events.get(name)!.values()] : [];
 
-  // Value types are never baseline-removed; all their references anchor.
-  consider(collectTypeReferences(webidl.dictionaries));
-  consider(collectTypeReferences(webidl.typedefs));
-  consider(collectTypeReferences(webidl.callbackFunctions));
-  consider(collectTypeReferences(webidl.callbackInterfaces));
+  // Value types the emitter forces regardless of reachability.
+  consider([...knownValueTypes]);
 
   for (const [name, full] of Object.entries(fullInterfaces)) {
     if (!removedNames.has(name)) {
@@ -553,6 +577,9 @@ function computeResurrected(
       resurrect(name);
     }
   }
+  // Value types named only in raw strings are forced into every scope (see
+  // `manuallyReferencedValueTypes`), so they are reached too.
+  consider([...valueDefs.keys()].filter((name) => isManuallyReferenced(name)));
 
   // Fixpoint: a resurrected interface's own surviving members may pull in more.
   while (queue.length) {
@@ -637,6 +664,7 @@ export function applyReferenceClosure(
   webidl: Browser.WebIdl,
   removalData: Browser.WebIdl,
   extraReferenceSources: unknown[] = [],
+  knownValueTypes: Iterable<string> = [],
 ): BaselineRemovalPlan {
   const removalInterfaces = removalData.interfaces?.interface ?? {};
   const removedNames = collectRemovedInterfaces(removalInterfaces);
@@ -648,6 +676,7 @@ export function applyReferenceClosure(
     removalData,
     removedNames,
     extraReferenceSources,
+    knownValueTypes,
   );
   markRemovedInterfacesTypeOnly(
     webidl,

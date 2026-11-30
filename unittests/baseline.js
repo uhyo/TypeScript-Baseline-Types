@@ -145,6 +145,71 @@ const makeGraph = () => ({
   assert.equal(entries.Keeper.properties.property.gone.exposed, "");
 }
 
+// Value types anchor references only once they are themselves reached:
+// - ViaDict      removed, referenced by a dictionary a surviving member uses -> resurrected
+// - ViaKnown     removed, referenced by a dictionary forced by knownTypes.json -> resurrected
+// - ViaOrphan    removed, referenced only by a dictionary nothing reaches -> stays removed
+//                (e.g. RTCIceCandidatePairEventInit in the 2022 cut)
+{
+  const dict = (name, type) => ({
+    name,
+    members: { member: { m: { name: "m", type } } },
+  });
+  const webidl = {
+    interfaces: {
+      interface: {
+        Keeper: {
+          name: "Keeper",
+          exposed: "Window",
+          methods: {
+            method: {
+              run: {
+                name: "run",
+                signature: [
+                  {
+                    type: "undefined",
+                    param: [{ name: "o", type: "UsedDict" }],
+                  },
+                ],
+              },
+            },
+          },
+        },
+        ViaDict: { name: "ViaDict", exposed: "Window" },
+        ViaKnown: { name: "ViaKnown", exposed: "Window" },
+        ViaOrphan: { name: "ViaOrphan", exposed: "Window" },
+      },
+    },
+    dictionaries: {
+      dictionary: {
+        UsedDict: dict("UsedDict", "ViaDict"),
+        KnownDict: dict("KnownDict", "ViaKnown"),
+        OrphanDict: dict("OrphanDict", "ViaOrphan"),
+      },
+    },
+  };
+  const removalData = {
+    interfaces: {
+      interface: {
+        ViaDict: { name: "ViaDict", exposed: "" },
+        ViaKnown: { name: "ViaKnown", exposed: "" },
+        ViaOrphan: { name: "ViaOrphan", exposed: "" },
+      },
+    },
+  };
+  const plan = applyReferenceClosure(webidl, removalData, [], ["KnownDict"]);
+  assert.deepEqual(
+    [...plan.resurrected].sort(),
+    ["ViaDict", "ViaKnown"],
+    "reached value types anchor their references",
+  );
+  assert.deepEqual(
+    [...plan.stillRemoved],
+    ["ViaOrphan"],
+    "an unreached dictionary does not resurrect what it names",
+  );
+}
+
 // reassertBaselineRemovals (#14): a manual `exposed` override merged after the
 // removal data must not decide Baseline membership. Only the interfaces the
 // closure proved unreferenced are re-removed.
