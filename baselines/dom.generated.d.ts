@@ -84,6 +84,10 @@ interface AnimationPlaybackEventInit extends EventInit {
     timelineTime?: CSSNumberish | null;
 }
 
+interface AriaNotificationOptions {
+    priority?: AriaNotifyPriority;
+}
+
 interface AssignedNodesOptions {
     flatten?: boolean;
 }
@@ -372,7 +376,6 @@ interface CanvasRenderingContext2DSettings {
     alpha?: boolean;
     colorSpace?: PredefinedColorSpace;
     desynchronized?: boolean;
-    toneMapping?: CanvasToneMapping;
     willReadFrequently?: boolean;
 }
 
@@ -663,7 +666,6 @@ interface DragEventInit extends MouseEventInit {
 interface DynamicsCompressorOptions extends AudioNodeOptions {
     attack?: number;
     knee?: number;
-    makeupGain?: number | MakeupGainOptions;
     ratio?: number;
     release?: number;
     threshold?: number;
@@ -1098,8 +1100,10 @@ interface GPURenderPipelineDescriptor extends GPUPipelineDescriptorBase {
 }
 
 interface GPURequestAdapterOptions {
+    featureLevel?: string;
     forceFallbackAdapter?: boolean;
     powerPreference?: GPUPowerPreference;
+    xrCompatible?: boolean;
 }
 
 interface GPUSamplerBindingLayout {
@@ -1119,8 +1123,14 @@ interface GPUSamplerDescriptor extends GPUObjectDescriptorBase {
     mipmapFilter?: GPUMipmapFilterMode;
 }
 
+interface GPUShaderModuleCompilationHint {
+    entryPoint: string;
+    layout?: GPUPipelineLayout | GPUAutoLayoutMode;
+}
+
 interface GPUShaderModuleDescriptor extends GPUObjectDescriptorBase {
     code: string;
+    compilationHints?: GPUShaderModuleCompilationHint[];
 }
 
 interface GPUStencilFaceState {
@@ -1177,6 +1187,7 @@ interface GPUTextureViewDescriptor extends GPUObjectDescriptorBase {
     dimension?: GPUTextureViewDimension;
     format?: GPUTextureFormat;
     mipLevelCount?: GPUIntegerCoordinate;
+    swizzle?: string;
     usage?: GPUTextureUsageFlags;
 }
 
@@ -1792,7 +1803,7 @@ interface OfflineAudioCompletionEventInit extends EventInit {
 }
 
 interface OfflineAudioContextOptions {
-    length?: number | null;
+    length: number;
     numberOfChannels?: number;
     sampleRate: number;
 }
@@ -2182,8 +2193,6 @@ interface RTCConfiguration {
     iceServers?: RTCIceServer[];
     iceTransportPolicy?: RTCIceTransportPolicy;
     rtcpMuxPolicy?: RTCRtcpMuxPolicy;
-    rtpHeaderEncryptionPolicy?: RTCRtpHeaderEncryptionPolicy;
-    targetLatency?: RTCConfigurationTargetLatency;
 }
 
 interface RTCDTMFToneChangeEventInit extends EventInit {
@@ -2405,11 +2414,6 @@ interface RTCReceivedRtpStreamStats extends RTCRtpStreamStats {
     packetsReceived?: number;
 }
 
-interface RTCResolutionRestriction {
-    maxHeight?: number;
-    maxWidth?: number;
-}
-
 interface RTCRtcpParameters {
     cname?: string;
     reducedSize?: boolean;
@@ -2437,27 +2441,21 @@ interface RTCRtpCodingParameters {
 
 interface RTCRtpContributingSource {
     audioLevel?: number;
-    captureTimestamp?: DOMHighResTimeStamp;
     rtpTimestamp: number;
-    senderCaptureTimeOffset?: DOMHighResTimeStamp;
     source: number;
     timestamp: DOMHighResTimeStamp;
 }
 
 interface RTCRtpEncodingParameters extends RTCRtpCodingParameters {
     active?: boolean;
-    adaptivePtime?: boolean;
     maxBitrate?: number;
     maxFramerate?: number;
     networkPriority?: RTCPriorityType;
     priority?: RTCPriorityType;
-    ptime?: number;
     scaleResolutionDownBy?: number;
-    scaleResolutionDownTo?: RTCResolutionRestriction;
 }
 
 interface RTCRtpHeaderExtensionCapability {
-    direction: RTCRtpTransceiverDirection;
     uri: string;
 }
 
@@ -2710,7 +2708,6 @@ interface SanitizerConfig {
     comments?: boolean;
     dataAttributes?: boolean;
     elements?: SanitizerElementWithAttributes[];
-    javascriptURLs?: boolean;
     processingInstructions?: SanitizerPI[];
     removeAttributes?: SanitizerAttribute[];
     removeElements?: SanitizerElement[];
@@ -3708,6 +3705,11 @@ interface ARIAMixin {
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/role)
      */
     role: string | null;
+}
+
+interface ARIANotifyMixin {
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/ariaNotify) */
+    ariaNotify(announcement: string, options?: AriaNotificationOptions): void;
 }
 
 /**
@@ -12581,7 +12583,7 @@ interface DOMPointReadOnly {
      */
     readonly x: number;
     /**
-     * The DOMPointReadOnl**`y`** interface's y property holds the vertical coordinate, y, for a read-only point in space.
+     * The DOMPointReadOnly interface's **`y`** property holds the vertical coordinate, y, for a read-only point in space.
      *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMPointReadOnly/y)
      */
@@ -13263,7 +13265,7 @@ declare var DeviceOrientationEvent: {
      *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DeviceOrientationEvent/requestPermission_static)
      */
-    requestPermission(absolute?: boolean): Promise<PermissionState>;
+    requestPermission(): Promise<PermissionState>;
 };
 
 /** Available only in secure contexts. */
@@ -13294,7 +13296,7 @@ interface DocumentEventMap extends GlobalEventHandlersEventMap {
  *
  * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document)
  */
-interface Document extends Node, DocumentOrShadowRoot, FontFaceSource, GlobalEventHandlers, NonElementParentNode, ParentNode, XPathEvaluatorBase {
+interface Document extends Node, ARIANotifyMixin, DocumentOrShadowRoot, FontFaceSource, GlobalEventHandlers, NonElementParentNode, ParentNode, XPathEvaluatorBase {
     /**
      * The **`URL`** read-only property of the Document interface returns the document location as a string.
      *
@@ -13678,6 +13680,7 @@ interface Document extends Node, DocumentOrShadowRoot, FontFaceSource, GlobalEve
      *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createElementNS)
      */
+    createElementNS<K extends keyof HTMLElementTagNameMap>(namespaceURI: "http://www.w3.org/1999/xhtml", qualifiedName: K): HTMLElementTagNameMap[K];
     createElementNS(namespaceURI: "http://www.w3.org/1999/xhtml", qualifiedName: string): HTMLElement;
     createElementNS<K extends keyof SVGElementTagNameMap>(namespaceURI: "http://www.w3.org/2000/svg", qualifiedName: K): SVGElementTagNameMap[K];
     createElementNS(namespaceURI: "http://www.w3.org/2000/svg", qualifiedName: string): SVGElement;
@@ -14373,7 +14376,7 @@ interface ElementEventMap {
  *
  * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element)
  */
-interface Element extends Node, ARIAMixin, Animatable, ChildNode, NonDocumentTypeChildNode, ParentNode, Slottable {
+interface Element extends Node, ARIAMixin, ARIANotifyMixin, Animatable, ChildNode, NonDocumentTypeChildNode, ParentNode, Slottable {
     /**
      * The **`attributes`** read-only property of the Element interface returns a live collection of all attribute nodes registered to the specified node. It is a NamedNodeMap, not an Array, so it has no Array methods and the Attr nodes' indexes may differ among browsers. To be more specific, attributes is a key/value pair of strings that represents any information regarding that attribute.
      *
@@ -15792,6 +15795,12 @@ interface FontFace {
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/FontFace/status)
      */
     readonly status: FontFaceLoadStatus;
+    /**
+     * The **`stretch`** property of the FontFace interface retrieves or sets how the font stretches.
+     *
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/API/FontFace/stretch)
+     */
+    stretch: string;
     /**
      * The **`style`** property of the FontFace interface retrieves or sets the font's style.
      *
@@ -17671,6 +17680,7 @@ interface GlobalEventHandlers {
     onbeforetoggle: ((this: GlobalEventHandlers, ev: ToggleEvent) => any) | null;
     /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/blur_event) */
     onblur: ((this: GlobalEventHandlers, ev: FocusEvent) => any) | null;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLDialogElement/cancel_event) */
     oncancel: ((this: GlobalEventHandlers, ev: Event) => any) | null;
     /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLMediaElement/canplay_event) */
     oncanplay: ((this: GlobalEventHandlers, ev: Event) => any) | null;
@@ -17718,6 +17728,7 @@ interface GlobalEventHandlers {
     onemptied: ((this: GlobalEventHandlers, ev: Event) => any) | null;
     /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLMediaElement/ended_event) */
     onended: ((this: GlobalEventHandlers, ev: Event) => any) | null;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLElement/error_event) */
     onerror: OnErrorEventHandler;
     /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/focus_event) */
     onfocus: ((this: GlobalEventHandlers, ev: FocusEvent) => any) | null;
@@ -19526,7 +19537,7 @@ interface HTMLImageElement extends HTMLElement {
      */
     readonly x: number;
     /**
-     * The read-onl**`y`** y property of the HTMLImageElement interface indicates the y-coordinate of the <img> element's top border edge relative to the root element's origin.
+     * The read-only **`y`** property of the HTMLImageElement interface indicates the y-coordinate of the <img> element's top border edge relative to the root element's origin.
      *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLImageElement/y)
      */
@@ -21275,6 +21286,12 @@ interface HTMLScriptElement extends HTMLElement {
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLScriptElement/text)
      */
     text: string;
+    /**
+     * The **`textContent`** property of the HTMLScriptElement interface represents the inline text content of the <script> element. It behaves in the same way as the text and innerText properties.
+     *
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLScriptElement/textContent)
+     */
+    textContent: string;
     /**
      * The **`type`** property of the HTMLScriptElement interface is a string that reflects the type of the script.
      *
@@ -26140,7 +26157,7 @@ interface MutationObserver {
      *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/MutationObserver/observe)
      */
-    observe(target: Node, options?: MutationObserverInit): void;
+    observe(target: Node, options: MutationObserverInit): void;
     /**
      * The MutationObserver method **`takeRecords()`** returns a list of all matching DOM changes that have been detected but not yet processed by the observer's callback function, leaving the mutation queue empty.
      *
@@ -27704,7 +27721,7 @@ interface OfflineAudioContext extends BaseAudioContext {
      *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/OfflineAudioContext/length)
      */
-    readonly length: number | null;
+    readonly length: number;
     /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/OfflineAudioContext/complete_event) */
     oncomplete: ((this: OfflineAudioContext, ev: OfflineAudioCompletionEvent) => any) | null;
     /**
@@ -27718,7 +27735,7 @@ interface OfflineAudioContext extends BaseAudioContext {
      *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/OfflineAudioContext/startRendering)
      */
-    startRendering(chunkSize?: number | null): Promise<AudioBuffer>;
+    startRendering(): Promise<AudioBuffer>;
     /**
      * The **`suspend()`** method of the OfflineAudioContext interface schedules a suspension of the time progression in the audio context at the specified time and returns a promise. This is generally useful at the time of manipulating the audio graph synchronously on OfflineAudioContext.
      *
@@ -28529,12 +28546,18 @@ interface Performance extends EventTarget {
      *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Performance/getEntriesByName)
      */
+    getEntriesByName(name: string, type: "mark"): PerformanceMark[];
+    getEntriesByName(name: string, type: "measure"): PerformanceMeasure[];
+    getEntriesByName(name: string, type: "resource"): PerformanceResourceTiming[];
     getEntriesByName(name: string, type?: string): PerformanceEntryList;
     /**
      * The **`getEntriesByType()`** method returns an array of PerformanceEntry objects currently present in the performance timeline for a given type.
      *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Performance/getEntriesByType)
      */
+    getEntriesByType(type: "mark"): PerformanceMark[];
+    getEntriesByType(type: "measure"): PerformanceMeasure[];
+    getEntriesByType(type: "resource"): PerformanceResourceTiming[];
     getEntriesByType(type: string): PerformanceEntryList;
     /**
      * The **`mark()`** method creates a named PerformanceMark object representing a high resolution timestamp marker in the browser's performance timeline.
@@ -28884,12 +28907,18 @@ interface PerformanceObserverEntryList {
      *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/PerformanceObserverEntryList/getEntriesByName)
      */
+    getEntriesByName(name: string, type: "mark"): PerformanceMark[];
+    getEntriesByName(name: string, type: "measure"): PerformanceMeasure[];
+    getEntriesByName(name: string, type: "resource"): PerformanceResourceTiming[];
     getEntriesByName(name: string, type?: string): PerformanceEntryList;
     /**
      * The **`getEntriesByType()`** method of the PerformanceObserverEntryList returns a list of explicitly observed performance entry objects for a given performance entry type. The list's members are determined by the set of entry types specified in the call to the observe() method. The list is available in the observer's callback function (as the first parameter in the callback).
      *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/PerformanceObserverEntryList/getEntriesByType)
      */
+    getEntriesByType(type: "mark"): PerformanceMark[];
+    getEntriesByType(type: "measure"): PerformanceMeasure[];
+    getEntriesByType(type: "resource"): PerformanceResourceTiming[];
     getEntriesByType(type: string): PerformanceEntryList;
 }
 
@@ -30441,6 +30470,18 @@ declare var RTCIceCandidate: {
  * [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCIceCandidatePair)
  */
 interface RTCIceCandidatePair {
+    /**
+     * The **`local`** property of the RTCIceCandidatePair interface specifies the RTCIceCandidate that describes the configuration of the local end of a viable WebRTC connection.
+     *
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCIceCandidatePair/local)
+     */
+    local: RTCIceCandidate;
+    /**
+     * The **`remote`** property of the RTCIceCandidatePair interface specifies the RTCIceCandidate that describes the configuration of the remote end of a viable WebRTC connection.
+     *
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCIceCandidatePair/remote)
+     */
+    remote: RTCIceCandidate;
 }
 
 interface RTCIceTransportEventMap {
@@ -31412,6 +31453,12 @@ declare var ReadableStream: {
     new(underlyingSource: UnderlyingByteSource, strategy?: { highWaterMark?: number }): ReadableStream<Uint8Array<ArrayBuffer>>;
     new<R = any>(underlyingSource: UnderlyingDefaultSource<R>, strategy?: QueuingStrategy<R>): ReadableStream<R>;
     new<R = any>(underlyingSource?: UnderlyingSource<R>, strategy?: QueuingStrategy<R>): ReadableStream<R>;
+    /**
+     * The **`ReadableStream.from()`** static method returns a ReadableStream from a provided iterable or async iterable object.
+     *
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/API/ReadableStream/from_static)
+     */
+    from(asyncIterable: AsyncIterable<any> | Iterable<any>): ReadableStream;
 };
 
 /**
@@ -34364,7 +34411,7 @@ interface SVGMaskElement extends SVGElement {
      */
     readonly x: SVGAnimatedLength;
     /**
-     * The read-onl**`y`** y property of the SVGMaskElement interface returns an SVGAnimatedLength object containing the value of the y attribute of the <mask>. It represents the y-axis coordinate of the top-left corner of the masking area.
+     * The read-only **`y`** property of the SVGMaskElement interface returns an SVGAnimatedLength object containing the value of the y attribute of the <mask>. It represents the y-axis coordinate of the top-left corner of the masking area.
      *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/SVGMaskElement/y)
      */
@@ -35785,7 +35832,7 @@ interface Scheduler {
      *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Scheduler/postTask)
      */
-    postTask(callback: SchedulerPostTaskCallback, options?: SchedulerPostTaskOptions): Promise<any>;
+    postTask<T = any>(callback: SchedulerPostTaskCallback<T>, options?: SchedulerPostTaskOptions): Promise<T>;
     /**
      * The **`yield()`** method of the Scheduler interface is used for yielding to the main thread during a task and continuing execution later, with the continuation scheduled as a prioritized task (see the Prioritized Task Scheduling API for more information). This allows long-running work to be broken up so the browser stays responsive.
      *
@@ -38030,7 +38077,7 @@ interface TextEvent extends UIEvent {
      */
     readonly data: string;
     /**
-     * The **`initTextEvent`**Event() method of the TextEvent interface initializes the value of a TextEvent after it has been created.
+     * The initTextEventEvent() method of the TextEvent interface initializes the value of a TextEvent after it has been created.
      * @deprecated
      *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/TextEvent/initTextEvent)
@@ -42698,7 +42745,7 @@ interface WebTransportDatagramDuplexStream {
      *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebTransportDatagramDuplexStream/outgoingMaxAge)
      */
-    outgoingMaxAge: number;
+    outgoingMaxAge: number | null;
     /**
      * The **`outgoingMaxBufferedDatagrams`** property of the WebTransportDatagramDuplexStream interface represents the maximum number of outgoing datagrams that can be queued for sending on each WebTransportDatagramsWritable before backpressure is applied.
      *
@@ -42736,7 +42783,7 @@ declare var WebTransportDatagramDuplexStream: {
  *
  * [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebTransportDatagramsWritable)
  */
-interface WebTransportDatagramsWritable extends WritableStream {
+interface WebTransportDatagramsWritable extends WritableStream<BufferSource> {
     /**
      * The **`sendGroup`** property of the WebTransportDatagramsWritable interface represents the WebTransportSendGroup that this WebTransportDatagramsWritable is grouped under for the purposes of sendOrder prioritization.
      *
@@ -42788,7 +42835,7 @@ declare var WebTransportError: {
  *
  * [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebTransportReceiveStream)
  */
-interface WebTransportReceiveStream extends ReadableStream {
+interface WebTransportReceiveStream extends ReadableStream<Uint8Array<ArrayBuffer>> {
     /**
      * The **`getStats()`** method of the WebTransportReceiveStream interface asynchronously returns an object containing statistics for the current stream.
      *
@@ -42828,7 +42875,7 @@ declare var WebTransportSendGroup: {
  *
  * [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebTransportSendStream)
  */
-interface WebTransportSendStream extends WritableStream {
+interface WebTransportSendStream extends WritableStream<BufferSource> {
     /**
      * The **`sendGroup`** property of the WebTransportSendStream interface represents the WebTransportSendGroup that this stream is grouped under for the purposes of sendOrder prioritization.
      *
@@ -44397,26 +44444,27 @@ declare namespace WebAssembly {
      *
      * [MDN Reference](https://developer.mozilla.org/docs/WebAssembly/Reference/JavaScript_interface/Memory)
      */
-    interface Memory {
+    interface Memory<TArrayBuffer extends ArrayBufferLike = ArrayBufferLike> {
         /**
          * The read-only **`buffer`** prototype property of the WebAssembly.Memory object returns the buffer contained in the memory. Depending on whether or not the memory was constructed with shared: true, the buffer is either an ArrayBuffer or a SharedArrayBuffer.
          *
          * [MDN Reference](https://developer.mozilla.org/docs/WebAssembly/Reference/JavaScript_interface/Memory/buffer)
          */
-        readonly buffer: ArrayBuffer;
+        readonly buffer: TArrayBuffer;
         /**
          * The **`grow()`** prototype method of the WebAssembly.Memory object increases the size of the memory instance by a specified number of WebAssembly pages.
          *
          * [MDN Reference](https://developer.mozilla.org/docs/WebAssembly/Reference/JavaScript_interface/Memory/grow)
          */
         grow(delta: AddressValue): AddressValue;
-        toFixedLengthBuffer(): ArrayBuffer;
-        toResizableBuffer(): ArrayBuffer;
+        toFixedLengthBuffer(): TArrayBuffer;
+        toResizableBuffer(): TArrayBuffer;
     }
 
     var Memory: {
         prototype: Memory;
-        new(descriptor: MemoryDescriptor): Memory;
+        new(descriptor: MemoryDescriptor & { shared?: false }): Memory<ArrayBuffer>;
+        new(descriptor: MemoryDescriptor): Memory<ArrayBufferLike>;
     };
 
     /**
@@ -44847,8 +44895,8 @@ interface ResizeObserverCallback {
     (entries: ResizeObserverEntry[], observer: ResizeObserver): void;
 }
 
-interface SchedulerPostTaskCallback {
-    (): any;
+interface SchedulerPostTaskCallback<T = any> {
+    (): T | PromiseLike<T>;
 }
 
 interface TransformerFlushCallback<O> {
@@ -45653,6 +45701,7 @@ declare var onbeforematch: ((this: Window, ev: Event) => any) | null;
 declare var onbeforetoggle: ((this: Window, ev: ToggleEvent) => any) | null;
 /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/blur_event) */
 declare var onblur: ((this: Window, ev: FocusEvent) => any) | null;
+/** [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLDialogElement/cancel_event) */
 declare var oncancel: ((this: Window, ev: Event) => any) | null;
 /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLMediaElement/canplay_event) */
 declare var oncanplay: ((this: Window, ev: Event) => any) | null;
@@ -45700,6 +45749,7 @@ declare var ondurationchange: ((this: Window, ev: Event) => any) | null;
 declare var onemptied: ((this: Window, ev: Event) => any) | null;
 /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLMediaElement/ended_event) */
 declare var onended: ((this: Window, ev: Event) => any) | null;
+/** [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLElement/error_event) */
 declare var onerror: OnErrorEventHandler;
 /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/focus_event) */
 declare var onfocus: ((this: Window, ev: FocusEvent) => any) | null;
@@ -46068,6 +46118,7 @@ type AlphaOption = "discard" | "keep";
 type AnimationPlayState = "finished" | "idle" | "paused" | "running";
 type AnimationReplaceState = "active" | "persisted" | "removed";
 type AppendMode = "segments" | "sequence";
+type AriaNotifyPriority = "high" | "normal";
 type AttestationConveyancePreference = "direct" | "enterprise" | "indirect" | "none";
 type AudioContextLatencyCategory = "balanced" | "interactive" | "playback";
 type AudioContextState = "closed" | "interrupted" | "running" | "suspended";
@@ -46133,7 +46184,7 @@ type FullscreenKeyboardLock = "browser" | "none";
 type FullscreenNavigationUI = "auto" | "hide" | "show";
 type GPUAddressMode = "clamp-to-edge" | "mirror-repeat" | "repeat";
 type GPUAutoLayoutMode = "auto";
-type GPUBlendFactor = "constant" | "dst" | "dst-alpha" | "one" | "one-minus-constant" | "one-minus-dst" | "one-minus-dst-alpha" | "one-minus-src" | "one-minus-src-alpha" | "src" | "src-alpha" | "src-alpha-saturated" | "zero";
+type GPUBlendFactor = "constant" | "dst" | "dst-alpha" | "one" | "one-minus-constant" | "one-minus-dst" | "one-minus-dst-alpha" | "one-minus-src" | "one-minus-src-alpha" | "one-minus-src1" | "one-minus-src1-alpha" | "src" | "src-alpha" | "src-alpha-saturated" | "src1" | "src1-alpha" | "zero";
 type GPUBlendOperation = "add" | "max" | "min" | "reverse-subtract" | "subtract";
 type GPUBufferBindingType = "read-only-storage" | "storage" | "uniform";
 type GPUBufferMapState = "mapped" | "pending" | "unmapped";
@@ -46143,7 +46194,7 @@ type GPUCompilationMessageType = "error" | "info" | "warning";
 type GPUCullMode = "back" | "front" | "none";
 type GPUDeviceLostReason = "destroyed" | "unknown";
 type GPUErrorFilter = "internal" | "out-of-memory" | "validation";
-type GPUFeatureName = "atomic-vec2u-min-max" | "bgra8unorm-storage" | "clip-distances" | "core-features-and-limits" | "depth-clip-control" | "depth32float-stencil8" | "dual-source-blending" | "float32-blendable" | "float32-filterable" | "indirect-first-instance" | "primitive-index" | "rg11b10ufloat-renderable" | "shader-f16" | "subgroups" | "texture-compression-astc" | "texture-compression-astc-sliced-3d" | "texture-compression-bc" | "texture-compression-bc-sliced-3d" | "texture-compression-etc2" | "texture-compression-unaligned" | "texture-formats-tier1" | "timestamp-query";
+type GPUFeatureName = "bgra8unorm-storage" | "clip-distances" | "core-features-and-limits" | "depth-clip-control" | "depth32float-stencil8" | "dual-source-blending" | "float32-blendable" | "float32-filterable" | "indirect-first-instance" | "primitive-index" | "rg11b10ufloat-renderable" | "shader-f16" | "subgroups" | "texture-component-swizzle" | "texture-compression-astc" | "texture-compression-astc-sliced-3d" | "texture-compression-bc" | "texture-compression-bc-sliced-3d" | "texture-compression-etc2" | "texture-formats-tier1" | "texture-formats-tier2" | "timestamp-query";
 type GPUFilterMode = "linear" | "nearest";
 type GPUFrontFace = "ccw" | "cw";
 type GPUIndexFormat = "uint16" | "uint32";
@@ -46190,7 +46241,6 @@ type LoginStatus = "logged-in" | "logged-out";
 type MIDIPortConnectionState = "closed" | "open" | "pending";
 type MIDIPortDeviceState = "connected" | "disconnected";
 type MIDIPortType = "input" | "output";
-type MakeupGainOptions = "automatic";
 type MediaDecodingType = "file" | "media-source" | "webrtc";
 type MediaDeviceKind = "audioinput" | "audiooutput" | "videoinput";
 type MediaEncodingType = "record" | "webrtc";
@@ -46229,7 +46279,6 @@ type PresentationStyle = "attachment" | "inline" | "unspecified";
 type PublicKeyCredentialType = "public-key";
 type PushEncryptionKeyName = "auth" | "p256dh";
 type RTCBundlePolicy = "balanced" | "max-bundle" | "max-compat";
-type RTCConfigurationTargetLatency = "lowest" | "none";
 type RTCDataChannelState = "closed" | "closing" | "connecting" | "open";
 type RTCDegradationPreference = "balanced" | "maintain-framerate" | "maintain-resolution";
 type RTCDtlsRole = "client" | "server" | "unknown";
@@ -46249,7 +46298,6 @@ type RTCPeerConnectionState = "closed" | "connected" | "connecting" | "disconnec
 type RTCPriorityType = "high" | "low" | "medium" | "very-low";
 type RTCQualityLimitationReason = "bandwidth" | "cpu" | "none" | "other";
 type RTCRtcpMuxPolicy = "require";
-type RTCRtpHeaderEncryptionPolicy = "disable" | "negotiate" | "require";
 type RTCRtpTransceiverDirection = "inactive" | "recvonly" | "sendonly" | "sendrecv" | "stopped";
 type RTCSctpTransportState = "closed" | "connected" | "connecting";
 type RTCSdpType = "answer" | "offer" | "pranswer" | "rollback";

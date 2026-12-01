@@ -18,11 +18,7 @@ export const forceKeepAlive: Record<string, string[]> = {
     // https://github.com/mdn/browser-compat-data/commit/ebabd27460a306d6de80107b7e3c62be99ecd13c#r135144607
     "webkitMaskComposite",
   ],
-  GlobalEventHandlers: [
-    "onwebkitanimationend",
-    "onwebkitanimationiteration",
-    "onwebkitanimationstart",
-  ],
+  GlobalEventHandlers: ["onwebkitanimationiteration", "onwebkitanimationstart"],
   GPUBufferUsage: [],
   GPUMapMode: [],
   GPUTextureUsage: [],
@@ -32,10 +28,6 @@ export const forceKeepAlive: Record<string, string[]> = {
     // BCD unexpectedly is removing valid event data
     // https://github.com/mdn/browser-compat-data/issues/15345
     "onerror",
-  ],
-  SpeechGrammar: [
-    // Chrome exposes the interface object only as webkitSpeechGrammar, but
-    // SpeechGrammarList (unprefixed) is kept and its item() returns it.
   ],
   ShadowRoot: [
     // BCD unexpectedly is removing valid event data

@@ -135,8 +135,6 @@ export interface CompilerBehavior {
   allowUnrelatedSetterType?: boolean;
   useGenericTypedArrays?: boolean;
   includeIterable?: boolean;
-  /** If true, treat async_sequence as AsyncIterable<T>, otherwise as any (legacy < TS 4.4 emit). */
-  treatAsyncSequence?: boolean;
 }
 
 export function emitWebIdl(
@@ -409,24 +407,19 @@ export function emitWebIdl(
     obj: Browser.Typed,
     forReturn: boolean,
   ): string {
-    function convertBaseType() {
-      // Support async_sequence (see https://github.com/whatwg/streams/pull/1372)
+    function convertBaseType(): string[] {
       if (obj.type === "async_sequence") {
-        // AsyncIterable<T> requires separate asynciterable.d.ts until TS 6.0.
-        // To make it correct, we need to defer any functions using async_sequence to the asynciterable variant.
-        // For now, skip generation and warn.
-        console.warn(
-          "Skipping generation for a function or property with async_sequence type: " +
-            JSON.stringify(obj),
-        );
-        return "never"; // Use 'never' to signal omission in type generation
+        if (compilerBehavior.includeIterable) {
+          return ["AsyncIterable", "Iterable"];
+        }
+        return ["Iterable"];
       }
       if (obj.type === "sequence" && !forReturn && iterator !== "") {
-        return "Iterable";
+        return ["Iterable"];
       }
 
       if (!obj.additionalTypes && typeof obj.type === "string") {
-        return convertDomTypeToTsTypeSimple(obj.type);
+        return [convertDomTypeToTsTypeSimple(obj.type)];
       } else {
         const types =
           typeof obj.type === "string"
@@ -439,7 +432,7 @@ export function emitWebIdl(
           convertDomTypeToTsTypeWorker(t, forReturn),
         );
         if (converted.includes("any")) {
-          return "any";
+          return ["any"];
         }
 
         // convert `ArrayBuffer | SharedArrayBuffer` into `ArrayBufferLike` to be pre-ES2017 friendly.
@@ -453,26 +446,30 @@ export function emitWebIdl(
             converted.splice(maxIndex, 1); // drop whichever comes last
           }
         }
-        return converted.join(" | ");
+        return converted;
       }
     }
 
-    const type = convertBaseType();
+    function addSubtype(type: string) {
+      if (
+        !subtypeString &&
+        compilerBehavior.useGenericTypedArrays &&
+        arrayBufferViewTypes.has(type)
+      ) {
+        subtypeString = obj.allowShared ? "ArrayBufferLike" : "ArrayBuffer";
+      }
+
+      return type === "Array" && subtypeString
+        ? makeArrayType(subtypeString, obj)
+        : `${type}${subtypeString ? `<${subtypeString}>` : ""}`;
+    }
+
+    const types = convertBaseType();
     let subtypeString = arrayify(obj.subtype)
       .map((t) => convertDomTypeToTsTypeBase(t, forReturn))
       .join(", ");
 
-    if (
-      !subtypeString &&
-      compilerBehavior.useGenericTypedArrays &&
-      arrayBufferViewTypes.has(type)
-    ) {
-      subtypeString = obj.allowShared ? "ArrayBufferLike" : "ArrayBuffer";
-    }
-
-    return type === "Array" && subtypeString
-      ? makeArrayType(subtypeString, obj)
-      : `${type}${subtypeString ? `<${subtypeString}>` : ""}`;
+    return types.map(addSubtype).join(" | ");
   }
 
   function makeArrayType(elementType: string, obj: Browser.Typed): string {
@@ -1110,45 +1107,10 @@ export function emitWebIdl(
       method.overrideSignatures!.forEach((s) => printLine(`${prefix}${s};`));
     } else if (method.signature) {
       method.additionalSignatures?.forEach((s) => printLine(`${prefix}${s};`));
-      method.signature
-        .filter((sig) => !signatureUsesAsyncSequence(sig))
-        .forEach((sig) =>
-          emitSignature(sig, prefix, name, printLine, shouldResolvePromise),
-        );
+      method.signature.forEach((sig) =>
+        emitSignature(sig, prefix, name, printLine, shouldResolvePromise),
+      );
     }
-  }
-
-  function typeUsesAsyncSequence(t: Browser.Typed): boolean {
-    if (t.type === "async_sequence") {
-      return true;
-    }
-    if (Array.isArray(t.type) && t.type.some(typeUsesAsyncSequence)) {
-      return true;
-    }
-    return arrayify(t.subtype).some(typeUsesAsyncSequence);
-  }
-
-  function signatureUsesAsyncSequence(s: Browser.Signature): boolean {
-    return !!s.param?.some(typeUsesAsyncSequence);
-  }
-
-  /**
-   * async_sequence<T> is not emitted yet (see convertBaseType), so drop the
-   * overloads taking one, and the whole method when no overload is left.
-   */
-  function isOmittedForAsyncSequence(m: Browser.Method): boolean {
-    if (
-      m.overrideSignatures ||
-      m.additionalSignatures?.length ||
-      !m.signature?.length ||
-      !m.signature.every(signatureUsesAsyncSequence)
-    ) {
-      return false;
-    }
-    console.warn(
-      `Skipping generation for ${m.name} since it uses async_sequence type`,
-    );
-    return true;
   }
 
   function emitMethods(
@@ -1181,7 +1143,6 @@ export function emitWebIdl(
               return true;
           }
         })
-        .filter((m) => !isOmittedForAsyncSequence(m))
         .sort(compareName)
         .forEach((m) => emitMethod(prefix, m, conflictedMembers));
     }
@@ -1419,10 +1380,23 @@ export function emitWebIdl(
       `interface ${getNameWithTypeParameters(i.typeParameters, processedIName)}`,
     );
 
+    function processBaseExtends(iName: string) {
+      const typeArguments = arrayify(i.extendsSubtype)
+        .map(convertDomTypeToTsType)
+        .join(", ");
+      const base = processExtends(iName);
+      return typeArguments ? `${base}<${typeArguments}>` : base;
+    }
+
     const finalExtends = [i.extends || "Object"]
-      .concat(getImplementList(i.name).map(processMixinName))
       .filter((i) => i !== "Object")
-      .map(processExtends);
+      .map(processBaseExtends)
+      .concat(
+        getImplementList(i.name)
+          .map(processMixinName)
+          .filter((i) => i !== "Object")
+          .map(processExtends),
+      );
 
     if (finalExtends.length) {
       printer.print(` extends ${assertUnique(finalExtends).join(", ")}`);
@@ -1849,6 +1823,20 @@ export function emitWebIdl(
     }
   }
 
+  function filterMethodsBySignature(
+    i: Browser.Interface,
+    predicate: (signature: Browser.Signature) => boolean | undefined,
+  ): Browser.Method[] {
+    return mapToArray(i.methods ? i.methods.method : {})
+      .filter((m) => m.signature && !m.overrideSignatures && !m.static)
+      .map((m) => ({
+        ...m,
+        signature: m.signature.filter(predicate),
+      }))
+      .filter((m) => m.signature.length)
+      .sort(compareName);
+  }
+
   function emitIterator(i: Browser.Interface) {
     // https://webidl.spec.whatwg.org/#dfn-indexed-property-getter
     const isIndexedPropertyGetter = (m: Browser.AnonymousMethod) =>
@@ -1956,18 +1944,13 @@ export function emitWebIdl(
     );
 
     const subtypes = getIteratorSubtypes();
-    const methodsWithSequence: Browser.Method[] = mapToArray(
-      i.methods ? i.methods.method : {},
-    )
-      .filter((m) => m.signature && !m.overrideSignatures && !m.static)
-      .map((m) => ({
-        ...m,
-        signature: replaceTypedefsInSignatures(
-          m.signature.filter(hasSequenceArgument),
-        ),
-      }))
-      .filter((m) => m.signature.length)
-      .sort(compareName);
+    const methodsWithSequence: Browser.Method[] = filterMethodsBySignature(
+      i,
+      hasSequenceArgument,
+    ).map((m) => ({
+      ...m,
+      signature: replaceTypedefsInSignatures(m.signature),
+    }));
 
     if (!subtypes && !methodsWithSequence.length) {
       return;
@@ -2010,8 +1993,26 @@ export function emitWebIdl(
       }
     }
 
+    function hasAsyncSequenceArgument(signature: Browser.Signature) {
+      function includesAsyncSequence(type: string | Browser.Typed[]): boolean {
+        if (Array.isArray(type)) {
+          return type.some((t) => includesAsyncSequence(t.type));
+        }
+        return type === "async_sequence";
+      }
+      return signature.param?.some(
+        (p) => !p.overrideType && includesAsyncSequence(p.type),
+      );
+    }
+
     const subtypes = getAsyncIteratorSubtypes();
-    if (!subtypes) {
+    // Emit AsyncIterable separately for asynciterable.d.ts.
+    // But not when includeIterable=true as signatures should include AsyncIterable already.
+    const methodsWithAsyncSequence: Browser.Method[] =
+      !compilerBehavior.includeIterable
+        ? filterMethodsBySignature(i, hasAsyncSequenceArgument)
+        : [];
+    if (!subtypes && !methodsWithAsyncSequence.length) {
       return;
     }
 
@@ -2021,13 +2022,19 @@ export function emitWebIdl(
       name,
     );
 
-    emitSelfIterator(i);
+    if (subtypes) {
+      emitSelfIterator(i);
+    }
 
     printer.printLine("");
     printer.printLine(`interface ${nameWithTypeParameters} {`);
     printer.increaseIndent();
 
-    emitIterableMethods(i, name, subtypes);
+    methodsWithAsyncSequence.forEach((m) => emitMethod("", m, new Set()));
+
+    if (subtypes) {
+      emitIterableMethods(i, name, subtypes);
+    }
 
     printer.decreaseIndent();
     printer.printLine("}");
