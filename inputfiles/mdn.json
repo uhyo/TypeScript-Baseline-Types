@@ -3000,6 +3000,16 @@
     "summary": "The after() method of the CharacterData interface inserts a set of Node objects or strings in the children list of the CharacterData's parent, just after the CharacterData. Strings are inserted as equivalent Text nodes. Nothing happens if parentNode is null."
   },
   {
+    "mdn_url": "/en-US/docs/Web/API/CharacterData/afterHTML",
+    "pageType": "web-api-instance-method",
+    "summary": "The afterHTML() method of the CharacterData interface is an XSS-safe method to parse and sanitize a string of HTML into a DocumentFragment using the HTML Sanitizer API and insert it in the children list of the CharacterData's parent, just after the CharacterData."
+  },
+  {
+    "mdn_url": "/en-US/docs/Web/API/CharacterData/afterHTMLUnsafe",
+    "pageType": "web-api-instance-method",
+    "summary": "The afterHTMLUnsafe() method of the CharacterData interface is used to parse HTML input into a DocumentFragment and insert it in the children list of the CharacterData's parent, just after the CharacterData. The method may optionally sanitize the input while parsing it."
+  },
+  {
     "mdn_url": "/en-US/docs/Web/API/CharacterData/appendData",
     "pageType": "web-api-instance-method",
     "summary": "The appendData() method of the CharacterData interface\nadds the provided data to the end of the node's current data."
@@ -3008,6 +3018,16 @@
     "mdn_url": "/en-US/docs/Web/API/CharacterData/before",
     "pageType": "web-api-instance-method",
     "summary": "The before() method of the CharacterData interface inserts a set of Node objects or strings in the children list of this CharacterData's parent, just before this CharacterData. Strings are inserted as equivalent Text nodes. Nothing happens if parentNode is null."
+  },
+  {
+    "mdn_url": "/en-US/docs/Web/API/CharacterData/beforeHTML",
+    "pageType": "web-api-instance-method",
+    "summary": "The beforeHTML() method of the CharacterData interface is an XSS-safe method to parse and sanitize a string of HTML into a DocumentFragment using the HTML Sanitizer API and insert it in the children list of the CharacterData's parent, just before the CharacterData."
+  },
+  {
+    "mdn_url": "/en-US/docs/Web/API/CharacterData/beforeHTMLUnsafe",
+    "pageType": "web-api-instance-method",
+    "summary": "The beforeHTMLUnsafe() method of the CharacterData interface is used to parse HTML input into a DocumentFragment and insert it in the children list of the CharacterData's parent, just before the CharacterData. The method may optionally sanitize the input while parsing it."
   },
   {
     "mdn_url": "/en-US/docs/Web/API/CharacterData/data",
@@ -3053,6 +3073,16 @@
     "mdn_url": "/en-US/docs/Web/API/CharacterData/replaceWith",
     "pageType": "web-api-instance-method",
     "summary": "The replaceWith() method of the CharacterData interface replaces this CharacterData in the children list of its parent with a set of Node objects or strings. Strings are inserted as equivalent Text nodes. Nothing happens if parentNode is null."
+  },
+  {
+    "mdn_url": "/en-US/docs/Web/API/CharacterData/replaceWithHTML",
+    "pageType": "web-api-instance-method",
+    "summary": "The replaceWithHTML() method of the CharacterData interface is an XSS-safe method to parse and sanitize a string of HTML into a DocumentFragment using the HTML Sanitizer API and use it to replace the existing CharacterData."
+  },
+  {
+    "mdn_url": "/en-US/docs/Web/API/CharacterData/replaceWithHTMLUnsafe",
+    "pageType": "web-api-instance-method",
+    "summary": "The replaceWithHTMLUnsafe() method of the CharacterData interface is used to parse HTML input into a DocumentFragment and use it to replace the existing CharacterData. The method may optionally sanitize the input while parsing it."
   },
   {
     "mdn_url": "/en-US/docs/Web/API/CharacterData/substringData",
@@ -6557,7 +6587,7 @@
   {
     "mdn_url": "/en-US/docs/Web/API/Document/parseHTML_static",
     "pageType": "web-api-static-method",
-    "summary": "The parseHTML() static method of the Document object provides an XSS-safe method to parse and sanitize a string of HTML in order to create a new Document instance."
+    "summary": "The parseHTML() static method of the Document object is an XSS-safe method to parse and sanitize a string of HTML using the HTML Sanitizer API in order to create a new Document instance."
   },
   {
     "mdn_url": "/en-US/docs/Web/API/Document/parseHTMLUnsafe_static",
@@ -7750,6 +7780,16 @@
     "summary": "The after() method of the Element interface inserts a set of Node objects or strings in the children list of the Element's parent, just after the Element. Strings are inserted as equivalent Text nodes. Nothing happens if parentNode is null."
   },
   {
+    "mdn_url": "/en-US/docs/Web/API/Element/afterHTML",
+    "pageType": "web-api-instance-method",
+    "summary": "The afterHTML() method of the Element interface is an XSS-safe method to parse and sanitize a string of HTML into a DocumentFragment using the HTML Sanitizer API and insert it in the children list of the Element's parent, just after the Element."
+  },
+  {
+    "mdn_url": "/en-US/docs/Web/API/Element/afterHTMLUnsafe",
+    "pageType": "web-api-instance-method",
+    "summary": "The afterHTMLUnsafe() method of the Element interface is used to parse HTML input into a DocumentFragment and insert it in the children list of the Element's parent, just after the Element. The method may optionally sanitize the input while parsing it."
+  },
+  {
     "mdn_url": "/en-US/docs/Web/API/Element/afterscriptexecute_event",
     "pageType": "web-api-event",
     "summary": "The afterscriptexecute event is fired after a script has been executed."
@@ -7783,6 +7823,16 @@
     "mdn_url": "/en-US/docs/Web/API/Element/append",
     "pageType": "web-api-instance-method",
     "summary": "The Element.append() method\ninserts a set of Node objects or strings after\nthe last child of the Element. Strings\nare inserted as equivalent Text nodes."
+  },
+  {
+    "mdn_url": "/en-US/docs/Web/API/Element/appendHTML",
+    "pageType": "web-api-instance-method",
+    "summary": "The appendHTML() method of the Element interface is an XSS-safe method to parse and sanitize a string of HTML into a DocumentFragment using the HTML Sanitizer API and insert it into the element after the last child of the element."
+  },
+  {
+    "mdn_url": "/en-US/docs/Web/API/Element/appendHTMLUnsafe",
+    "pageType": "web-api-instance-method",
+    "summary": "The appendHTMLUnsafe() method of the Element interface is used to parse HTML input into a DocumentFragment and insert it into the element after the last child of the element. The method may optionally sanitize the input while parsing it."
   },
   {
     "mdn_url": "/en-US/docs/Web/API/Element/ariaActiveDescendantElement",
@@ -8068,6 +8118,16 @@
     "mdn_url": "/en-US/docs/Web/API/Element/before",
     "pageType": "web-api-instance-method",
     "summary": "The before() method of the Element interface inserts a set of Node objects or strings in the children list of this Element's parent, just before this Element. Strings are inserted as equivalent Text nodes. Nothing happens if parentNode is null."
+  },
+  {
+    "mdn_url": "/en-US/docs/Web/API/Element/beforeHTML",
+    "pageType": "web-api-instance-method",
+    "summary": "The beforeHTML() method of the Element interface is an XSS-safe method to parse and sanitize a string of HTML into a DocumentFragment using the HTML Sanitizer API and insert it in the children list of the Element's parent, just before the element."
+  },
+  {
+    "mdn_url": "/en-US/docs/Web/API/Element/beforeHTMLUnsafe",
+    "pageType": "web-api-instance-method",
+    "summary": "The beforeHTMLUnsafe() method of the Element interface is used to parse HTML input into a DocumentFragment and insert it in the children list of the Element's parent, just before the element. The method may optionally sanitize the input while parsing it."
   },
   {
     "mdn_url": "/en-US/docs/Web/API/Element/beforeinput_event",
@@ -8545,6 +8605,16 @@
     "summary": "The Element.prepend() method inserts a set of\nNode objects or strings before the first child\nof the Element. Strings are inserted as\nequivalent Text nodes."
   },
   {
+    "mdn_url": "/en-US/docs/Web/API/Element/prependHTML",
+    "pageType": "web-api-instance-method",
+    "summary": "The prependHTML() method of the Element interface is an XSS-safe method to parse and sanitize a string of HTML into a DocumentFragment using the HTML Sanitizer API and insert it into the element before the first child of the element."
+  },
+  {
+    "mdn_url": "/en-US/docs/Web/API/Element/prependHTMLUnsafe",
+    "pageType": "web-api-instance-method",
+    "summary": "The prependHTMLUnsafe() method of the Element interface is used to parse HTML input into a DocumentFragment and insert it into the element before the first child of the element. The method may optionally sanitize the input while parsing it."
+  },
+  {
     "mdn_url": "/en-US/docs/Web/API/Element/previousElementSibling",
     "pageType": "web-api-instance-property",
     "summary": "The Element.previousElementSibling\nread-only property returns the Element immediately prior to the specified\none in its parent's children list, or null if the specified element is the first one in the list."
@@ -8598,6 +8668,16 @@
     "mdn_url": "/en-US/docs/Web/API/Element/replaceWith",
     "pageType": "web-api-instance-method",
     "summary": "The replaceWith() method of the Element interface replaces this Element in the children list of its parent with a set of Node objects or strings. Strings are inserted as equivalent Text nodes. Nothing happens if parentNode is null."
+  },
+  {
+    "mdn_url": "/en-US/docs/Web/API/Element/replaceWithHTML",
+    "pageType": "web-api-instance-method",
+    "summary": "The replaceWithHTML() method of the Element interface is an XSS-safe method to parse and sanitize a string of HTML into a DocumentFragment using the HTML Sanitizer API and insert it into the DOM as a replacement of the Element."
+  },
+  {
+    "mdn_url": "/en-US/docs/Web/API/Element/replaceWithHTMLUnsafe",
+    "pageType": "web-api-instance-method",
+    "summary": "The replaceWithHTMLUnsafe() method of the Element interface is used to parse HTML input into a DocumentFragment and insert it into the DOM as a replacement of the Element. The method may optionally sanitize the input while parsing it."
   },
   {
     "mdn_url": "/en-US/docs/Web/API/Element/requestFullscreen",
@@ -8722,12 +8802,12 @@
   {
     "mdn_url": "/en-US/docs/Web/API/Element/setHTML",
     "pageType": "web-api-instance-method",
-    "summary": "The setHTML() method of the Element interface provides an XSS-safe method to parse and sanitize a string of HTML and insert it into the DOM as a subtree of the element."
+    "summary": "The setHTML() method of the Element interface is an XSS-safe method to parse and sanitize a string of HTML into a DocumentFragment using the HTML Sanitizer API and insert it into the DOM as a subtree of the element."
   },
   {
     "mdn_url": "/en-US/docs/Web/API/Element/setHTMLUnsafe",
     "pageType": "web-api-instance-method",
-    "summary": "The setHTMLUnsafe() method of the Element interface is used to parse HTML input into a DocumentFragment, optionally filtering out unwanted elements and attributes, and those that don't belong in the context, and then using it to replace the element's subtree in the DOM."
+    "summary": "The setHTMLUnsafe() method of the Element interface is used to parse HTML input into a DocumentFragment and insert it into the DOM as a subtree of the element. The method may optionally sanitize the input while parsing it."
   },
   {
     "mdn_url": "/en-US/docs/Web/API/Element/setPointerCapture",
@@ -12447,17 +12527,17 @@
   {
     "mdn_url": "/en-US/docs/Web/API/HTML_Sanitizer_API",
     "pageType": "web-api-overview",
-    "summary": "The HTML Sanitizer API allows developers to take strings of HTML and filter out unwanted elements, attributes, and other HTML entities when they are inserted into the DOM or a shadow DOM."
+    "summary": "The HTML Sanitizer API allows developers to take strings of HTML and filter out unwanted elements, attributes, comments, and processing instructions before they are inserted into the DOM or a shadow DOM."
   },
   {
     "mdn_url": "/en-US/docs/Web/API/HTML_Sanitizer_API/Default_sanitizer_configuration",
     "pageType": "guide",
-    "summary": "The default sanitizer configuration defines the configuration returned by the Sanitizer() constructor if no configuration is passed as an argument.\nThis same configuration is implicitly used if you call the safe sanitization methods, such as Element.setHTML(), ShadowRoot.setHTML(), and Document.parseHTML(), without specifying a custom sanitizer."
+    "summary": "The default sanitizer configuration defines the configuration returned by the Sanitizer() constructor if no configuration is passed as an argument."
   },
   {
     "mdn_url": "/en-US/docs/Web/API/HTML_Sanitizer_API/Using_the_HTML_Sanitizer_API",
     "pageType": "guide",
-    "summary": "The HTML Sanitizer API provides methods that allow developers to safely inject untrusted HTML into an Element, a ShadowRoot, or a Document.\nThe API also gives developers the flexibility to further restrict or expand what HTML entities are allowed if needed."
+    "summary": "The HTML Sanitizer API provides methods that allow developers to safely inject untrusted HTML into an Element, a ShadowRoot, a CharacterData, or a Document.\nThe API also gives developers the flexibility to further restrict or expand what HTML entities are allowed if needed."
   },
   {
     "mdn_url": "/en-US/docs/Web/API/HTMLAllCollection",
@@ -24040,11 +24120,6 @@
     "summary": "The options read-only property\nof the PushSubscription interface is an object containing the options\nused to create the subscription."
   },
   {
-    "mdn_url": "/en-US/docs/Web/API/PushSubscription/subscriptionId",
-    "pageType": "web-api-instance-property",
-    "summary": "The subscriptionId read-only property of the\nPushSubscription interface returns a string containing\nthe subscription ID associated with the push subscription."
-  },
-  {
     "mdn_url": "/en-US/docs/Web/API/PushSubscription/toJSON",
     "pageType": "web-api-instance-method",
     "summary": "The toJSON() method of the PushSubscription interface returns a JSON-serializable plain object representing the PushSubscription object."
@@ -27187,7 +27262,7 @@
   {
     "mdn_url": "/en-US/docs/Web/API/Sanitizer",
     "pageType": "web-api-interface",
-    "summary": "The Sanitizer interface of the HTML Sanitizer API defines a configuration object that specifies what elements, attributes and comments are allowed or should be removed when inserting strings of HTML into an Element or ShadowRoot, or when parsing an HTML string into a Document."
+    "summary": "The Sanitizer interface of the HTML Sanitizer API defines a configuration object that specifies what elements, attributes, comments, and processing instructions are allowed or should be removed when inserting strings of HTML into an Element or ShadowRoot, or when parsing an HTML string into a Document."
   },
   {
     "mdn_url": "/en-US/docs/Web/API/Sanitizer/allowAttribute",
@@ -27198,6 +27273,11 @@
     "mdn_url": "/en-US/docs/Web/API/Sanitizer/allowElement",
     "pageType": "web-api-instance-method",
     "summary": "The allowElement() method of the Sanitizer interface sets that the specified element is allowed in the output when the sanitizer is used."
+  },
+  {
+    "mdn_url": "/en-US/docs/Web/API/Sanitizer/allowProcessingInstruction",
+    "pageType": "web-api-instance-method",
+    "summary": "The allowProcessingInstruction() method of the Sanitizer interface sets that the specified processing instruction is allowed in the output when the sanitizer is used."
   },
   {
     "mdn_url": "/en-US/docs/Web/API/Sanitizer/get",
@@ -27213,6 +27293,11 @@
     "mdn_url": "/en-US/docs/Web/API/Sanitizer/removeElement",
     "pageType": "web-api-instance-method",
     "summary": "The removeElement() method of the Sanitizer interface sets the specified element be removed from the output when the sanitizer is used."
+  },
+  {
+    "mdn_url": "/en-US/docs/Web/API/Sanitizer/removeProcessingInstruction",
+    "pageType": "web-api-instance-method",
+    "summary": "The removeProcessingInstruction() method of the Sanitizer interface removes a previously allowed processing instruction from a sanitizer configuration."
   },
   {
     "mdn_url": "/en-US/docs/Web/API/Sanitizer/removeUnsafe",
@@ -27242,7 +27327,7 @@
   {
     "mdn_url": "/en-US/docs/Web/API/SanitizerConfig",
     "pageType": "web-api-interface",
-    "summary": "The SanitizerConfig dictionary of the HTML Sanitizer API specifies what elements, attributes and comments are allowed or should be removed when inserting strings of HTML into an Element or ShadowRoot, or when parsing an HTML string into a Document."
+    "summary": "The SanitizerConfig dictionary of the HTML Sanitizer API specifies what elements, attributes, comments, and processing instructions are allowed or should be removed when inserting strings of HTML into an Element or ShadowRoot, or when parsing an HTML string into a Document."
   },
   {
     "mdn_url": "/en-US/docs/Web/API/Scheduler",
@@ -28195,6 +28280,16 @@
     "summary": "The adoptedStyleSheets property of the ShadowRoot interface sets an array of constructed stylesheets to be used by the shadow DOM subtree."
   },
   {
+    "mdn_url": "/en-US/docs/Web/API/ShadowRoot/appendHTML",
+    "pageType": "web-api-instance-method",
+    "summary": "The appendHTML() method of the ShadowRoot interface provides an XSS-safe method to parse and sanitize a string of HTML into a DocumentFragment using the HTML Sanitizer API and insert it into the ShadowRoot after the last child of the ShadowRoot."
+  },
+  {
+    "mdn_url": "/en-US/docs/Web/API/ShadowRoot/appendHTMLUnsafe",
+    "pageType": "web-api-instance-method",
+    "summary": "The appendHTMLUnsafe() method of the ShadowRoot interface is used to parse HTML input into a DocumentFragment and insert it into the ShadowRoot after the last child of the ShadowRoot. The method may optionally sanitize the input while parsing it."
+  },
+  {
     "mdn_url": "/en-US/docs/Web/API/ShadowRoot/clonable",
     "pageType": "web-api-instance-property",
     "summary": "The clonable read-only property of the ShadowRoot interface returns true if the shadow root is clonable, and false otherwise."
@@ -28260,6 +28355,16 @@
     "summary": "The pointerLockElement read-only property of the ShadowRoot interface provides the element set as the target for mouse events while the pointer is locked.\nIt is null if lock is pending, pointer is unlocked, or the target is in another tree."
   },
   {
+    "mdn_url": "/en-US/docs/Web/API/ShadowRoot/prependHTML",
+    "pageType": "web-api-instance-method",
+    "summary": "The prependHTML() method of the ShadowRoot interface is an XSS-safe method to parse and sanitize a string of HTML into a DocumentFragment using the HTML Sanitizer API and insert it into the ShadowRoot before the first child of the ShadowRoot."
+  },
+  {
+    "mdn_url": "/en-US/docs/Web/API/ShadowRoot/prependHTMLUnsafe",
+    "pageType": "web-api-instance-method",
+    "summary": "The prependHTMLUnsafe() method of the ShadowRoot interface is used to parse HTML input into a DocumentFragment and insert it into the ShadowRoot before the first child of the ShadowRoot. The method may optionally sanitize the input while parsing it."
+  },
+  {
     "mdn_url": "/en-US/docs/Web/API/ShadowRoot/serializable",
     "pageType": "web-api-instance-property",
     "summary": "The serializable read-only property of the ShadowRoot interface returns true if the shadow root is serializable."
@@ -28267,7 +28372,7 @@
   {
     "mdn_url": "/en-US/docs/Web/API/ShadowRoot/setHTML",
     "pageType": "web-api-instance-method",
-    "summary": "The setHTML() method of the ShadowRoot interface provides an XSS-safe method to parse and sanitize a string of HTML, which then replaces the existing tree in the Shadow DOM."
+    "summary": "The setHTML() method of the ShadowRoot interface is an XSS-safe method to parse and sanitize a string of HTML into a DocumentFragment using the HTML Sanitizer API, which then replaces the existing tree in the Shadow DOM."
   },
   {
     "mdn_url": "/en-US/docs/Web/API/ShadowRoot/setHTMLUnsafe",
