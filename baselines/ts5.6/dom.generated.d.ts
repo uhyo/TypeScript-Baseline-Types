@@ -4999,6 +4999,12 @@ declare var AudioScheduledSourceNode: {
  * [MDN Reference](https://developer.mozilla.org/docs/Web/API/AudioWorklet)
  */
 interface AudioWorklet extends Worklet {
+    /**
+     * The **`port`** read-only property of the AudioWorklet interface returns a MessagePort object that can be used to send and receive messages between the main thread and the associated AudioWorkletGlobalScope.
+     *
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/API/AudioWorklet/port)
+     */
+    readonly port: MessagePort;
 }
 
 declare var AudioWorklet: {
@@ -13950,7 +13956,7 @@ declare var Document: {
     prototype: Document;
     new(): Document;
     /**
-     * The **`parseHTML()`** static method of the Document object provides an XSS-safe method to parse and sanitize a string of HTML in order to create a new Document instance.
+     * The **`parseHTML()`** static method of the Document object is an XSS-safe method to parse and sanitize a string of HTML using the HTML Sanitizer API in order to create a new Document instance.
      *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/parseHTML_static)
      */
@@ -14759,13 +14765,13 @@ interface Element extends Node, ARIAMixin, ARIANotifyMixin, Animatable, ChildNod
      */
     setAttributeNodeNS(attr: Attr): Attr | null;
     /**
-     * The **`setHTML()`** method of the Element interface provides an XSS-safe method to parse and sanitize a string of HTML and insert it into the DOM as a subtree of the element.
+     * The **`setHTML()`** method of the Element interface is an XSS-safe method to parse and sanitize a string of HTML into a DocumentFragment using the HTML Sanitizer API and insert it into the DOM as a subtree of the element.
      *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/setHTML)
      */
     setHTML(html: string, options?: SetHTMLOptions): void;
     /**
-     * The **`setHTMLUnsafe()`** method of the Element interface is used to parse HTML input into a DocumentFragment, optionally filtering out unwanted elements and attributes, and those that don't belong in the context, and then using it to replace the element's subtree in the DOM.
+     * The **`setHTMLUnsafe()`** method of the Element interface is used to parse HTML input into a DocumentFragment and insert it into the DOM as a subtree of the element. The method may optionally sanitize the input while parsing it.
      *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/setHTMLUnsafe)
      */
@@ -35751,7 +35757,7 @@ declare var SVGViewElement: {
 };
 
 /**
- * The **`Sanitizer`** interface of the HTML Sanitizer API defines a configuration object that specifies what elements, attributes and comments are allowed or should be removed when inserting strings of HTML into an Element or ShadowRoot, or when parsing an HTML string into a Document.
+ * The **`Sanitizer`** interface of the HTML Sanitizer API defines a configuration object that specifies what elements, attributes, comments, and processing instructions are allowed or should be removed when inserting strings of HTML into an Element or ShadowRoot, or when parsing an HTML string into a Document.
  *
  * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Sanitizer)
  */
@@ -36615,7 +36621,7 @@ interface ShadowRoot extends DocumentFragment, DocumentOrShadowRoot {
      */
     getHTML(options?: GetHTMLOptions): string;
     /**
-     * The **`setHTML()`** method of the ShadowRoot interface provides an XSS-safe method to parse and sanitize a string of HTML, which then replaces the existing tree in the Shadow DOM.
+     * The **`setHTML()`** method of the ShadowRoot interface is an XSS-safe method to parse and sanitize a string of HTML into a DocumentFragment using the HTML Sanitizer API, which then replaces the existing tree in the Shadow DOM.
      *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/ShadowRoot/setHTML)
      */
