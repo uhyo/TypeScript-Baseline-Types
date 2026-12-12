@@ -7366,7 +7366,7 @@ interface CSSStyleProperties extends CSSStyleDeclarationBase {
      */
     backgroundPositionY: string;
     /**
-     * The background-repeat CSS shorthand property sets how background images are repeated. A background image can be repeated along the horizontal and vertical axes, or not repeated at all.
+     * The background-repeat CSS property sets how background images are repeated. A background image can be repeated along the horizontal and vertical axes, or not repeated at all.
      *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/background-repeat)
      */
@@ -9274,7 +9274,7 @@ interface CSSStyleProperties extends CSSStyleDeclarationBase {
      */
     printColorAdjust: string;
     /**
-     * The CSS **`quotes`** property sets how the browser should render quotation marks that are automatically added to the HTML <q> element or added using the open-quotes or close-quotes (or omitted using the no-open-quote and no-close-quote) values of the of the CSS content property.
+     * The CSS **`quotes`** property sets the quotation marks that the browser uses for the open-quote or close-quote keyword values of the CSS content property.
      *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/quotes)
      */
@@ -9316,7 +9316,7 @@ interface CSSStyleProperties extends CSSStyleDeclarationBase {
      */
     rubyAlign: string;
     /**
-     * The ruby-overhang CSS property specifies whether or not a <ruby> annotation overhangs any surrounding text.
+     * The ruby-overhang CSS property specifies whether or not a <ruby> annotation is permitted to overhang any surrounding text.
      *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/ruby-overhang)
      */
@@ -24016,6 +24016,12 @@ declare var InputEvent: {
  */
 interface IntersectionObserver {
     /**
+     * The **`delay`** read-only property of the IntersectionObserver interface indicates the minimum delay between notifications from this observer.
+     *
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/API/IntersectionObserver/delay)
+     */
+    readonly delay: number;
+    /**
      * The **`root`** read-only property of the IntersectionObserver interface identifies the Element or Document whose bounds are treated as the bounding box of the viewport for the element which is the observer's target.
      *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/IntersectionObserver/root)
@@ -30742,7 +30748,7 @@ interface RTCPeerConnection extends EventTarget {
      */
     restartIce(): void;
     /**
-     * The **`setConfiguration()`** method of the RTCPeerConnection interface sets the current configuration of the connection based on the values included in the specified object. This lets you change the ICE servers used by the connection and which transport policies to use.
+     * The **`setConfiguration()`** method of the RTCPeerConnection interface sets the current configuration of the connection based on the values included in the specified object. This is most often used to change the ICE servers that the connection uses.
      *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCPeerConnection/setConfiguration)
      */
@@ -39116,7 +39122,7 @@ declare var URLSearchParams: {
 };
 
 /**
- * The **`UserActivation`** interface provides information about whether a user is currently interacting with the page, or has completed an interaction since page load.
+ * The **`UserActivation`** interface indicates whether a user is currently interacting with the page or has interacted with it (or a previous page on the same origin) at some point.
  *
  * [MDN Reference](https://developer.mozilla.org/docs/Web/API/UserActivation)
  */
