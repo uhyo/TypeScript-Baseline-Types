@@ -5860,11 +5860,6 @@
     "summary": "The DelegatedInkTrailPresenter interface of the Ink API provides the ability to instruct the OS-level compositor to render ink strokes between pointer event dispatches."
   },
   {
-    "mdn_url": "/en-US/docs/Web/API/DelegatedInkTrailPresenter/expectedImprovement",
-    "pageType": "web-api-instance-property",
-    "summary": "The expectedImprovement read-only property of the DelegatedInkTrailPresenter interface returns a value, in milliseconds, indicating the latency improvement that can be expected using this presenter."
-  },
-  {
     "mdn_url": "/en-US/docs/Web/API/DelegatedInkTrailPresenter/presentationArea",
     "pageType": "web-api-instance-property",
     "summary": "The presentationArea read-only property of the DelegatedInkTrailPresenter interface returns the Element inside which rendering of ink strokes is confined."
@@ -13727,12 +13722,12 @@
   {
     "mdn_url": "/en-US/docs/Web/API/HTMLGeolocationElement/invalidReason",
     "pageType": "web-api-instance-property",
-    "summary": "The invalidReason read-only property of the HTMLGeolocationElement interface returns an enumerated value representing the reason why the associated <geolocation> element is invalid (blocked), if that is the case."
+    "summary": "The invalidReason read-only property of the HTMLGeolocationElement interface returns an enumerated value representing the reason that the associated <geolocation> element is invalid, if that is the case. When a <geolocation> element is invalid (see invalidation and blocking), it is prevented from functioning."
   },
   {
     "mdn_url": "/en-US/docs/Web/API/HTMLGeolocationElement/isValid",
     "pageType": "web-api-instance-property",
-    "summary": "The isValid read-only property of the HTMLGeolocationElement interface returns a boolean value indicating whether the associated <geolocation> element is valid or invalid (blocked)."
+    "summary": "The isValid read-only property of the HTMLGeolocationElement interface returns a boolean value indicating whether the associated <geolocation> element is valid or invalid. When a <geolocation> element is invalid (see invalidation and blocking), it is prevented from functioning."
   },
   {
     "mdn_url": "/en-US/docs/Web/API/HTMLGeolocationElement/location_event",
@@ -13762,7 +13757,7 @@
   {
     "mdn_url": "/en-US/docs/Web/API/HTMLGeolocationElement/validationstatuschange_event",
     "pageType": "web-api-event",
-    "summary": "The validationstatuschange event of the HTMLGeolocationElement interface is fired whenever the <geolocation> element's isValid value changes."
+    "summary": "The validationstatuschange event of the HTMLGeolocationElement interface is fired whenever the <geolocation> element's validation status changes. This change is reflected in a change to the invalidReason property and, if the element has become valid or invalid (see invalidation and blocking), also in a change to the isValid property."
   },
   {
     "mdn_url": "/en-US/docs/Web/API/HTMLGeolocationElement/watch",
@@ -14365,6 +14360,41 @@
     "summary": "The willValidate read-only property of the HTMLInputElement interface indicates whether the <input> element is a candidate for constraint validation. It is false if any conditions bar it from constraint validation, including:"
   },
   {
+    "mdn_url": "/en-US/docs/Web/API/HTMLInstallElement",
+    "pageType": "web-api-interface",
+    "summary": "The HTMLInstallElement interface of the HTML DOM API represents the <install> element, and provides access to its properties and events. The <install> element creates a button that, when pressed, instructs the browser to install a progressive web app (PWA)."
+  },
+  {
+    "mdn_url": "/en-US/docs/Web/API/HTMLInstallElement/installresult_event",
+    "pageType": "web-api-event",
+    "summary": "The installresult event of the HTMLInstallElement interface is fired when a progressive web app (PWA) installation attempt initiated using an <install> element completes; it can be used to report whether the installation attempt was successful."
+  },
+  {
+    "mdn_url": "/en-US/docs/Web/API/HTMLInstallElement/invalidReason",
+    "pageType": "web-api-instance-property",
+    "summary": "The invalidReason read-only property of the HTMLInstallElement interface is an enumerated value representing the reason that the associated <install> element is invalid (see invalidation and blocking).\nWhen an element is invalid, it is prevented from functioning."
+  },
+  {
+    "mdn_url": "/en-US/docs/Web/API/HTMLInstallElement/isValid",
+    "pageType": "web-api-instance-property",
+    "summary": "The isValid read-only property of the HTMLInstallElement interface is a boolean value indicating whether the associated <install> element is valid or invalid (see invalidation and blocking). When an <install> element is invalid, it is prevented from functioning."
+  },
+  {
+    "mdn_url": "/en-US/docs/Web/API/HTMLInstallElement/manifest",
+    "pageType": "web-api-instance-property",
+    "summary": "The manifest property of the HTMLInstallElement interface gets and sets a URL pointing to the web app manifest representing the progressive web app (PWA) to be installed."
+  },
+  {
+    "mdn_url": "/en-US/docs/Web/API/HTMLInstallElement/manifestId",
+    "pageType": "web-api-instance-property",
+    "summary": "The manifestId property of the HTMLInstallElement interface gets and sets the ID of the progressive web app (PWA) to be installed."
+  },
+  {
+    "mdn_url": "/en-US/docs/Web/API/HTMLInstallElement/validationstatuschange_event",
+    "pageType": "web-api-event",
+    "summary": "The validationstatuschange event of the HTMLInstallElement interface is fired whenever the <install> element's validation status changes. This change is reflected in a change to the invalidReason property and, if the element has become valid or invalid (see invalidation and blocking), also in a change to the isValid property."
+  },
+  {
     "mdn_url": "/en-US/docs/Web/API/HTMLLabelElement",
     "pageType": "web-api-interface",
     "summary": "The HTMLLabelElement interface gives access to properties specific to <label> elements. It inherits methods and properties from the base HTMLElement interface."
@@ -14798,11 +14828,6 @@
     "mdn_url": "/en-US/docs/Web/API/HTMLMediaElement/seeking_event",
     "pageType": "web-api-event",
     "summary": "The seeking event is fired when a seek operation starts, meaning the Boolean seeking attribute has changed to true and the media is seeking a new position."
-  },
-  {
-    "mdn_url": "/en-US/docs/Web/API/HTMLMediaElement/seekToNextFrame",
-    "pageType": "web-api-instance-method",
-    "summary": "The HTMLMediaElement.seekToNextFrame() method\nasynchronously advances the current play position to the next frame in the media."
   },
   {
     "mdn_url": "/en-US/docs/Web/API/HTMLMediaElement/setMediaKeys",
@@ -17273,6 +17298,21 @@
     "mdn_url": "/en-US/docs/Web/API/InstallEvent/InstallEvent",
     "pageType": "web-api-constructor",
     "summary": "The InstallEvent() constructor creates a new InstallEvent object."
+  },
+  {
+    "mdn_url": "/en-US/docs/Web/API/InstallResultEvent",
+    "pageType": "web-api-interface",
+    "summary": "The InstallResultEvent interface represents events that fire when a browser's attempt to install a progressive web app (PWA) — initiated by the user pressing an <install> button — has finished."
+  },
+  {
+    "mdn_url": "/en-US/docs/Web/API/InstallResultEvent/InstallResultEvent",
+    "pageType": "web-api-constructor",
+    "summary": "The InstallResultEvent() constructor creates a new InstallResultEvent object instance."
+  },
+  {
+    "mdn_url": "/en-US/docs/Web/API/InstallResultEvent/result",
+    "pageType": "web-api-instance-property",
+    "summary": "The result read-only property of the InstallResultEvent interface represents the result of a progressive web app (PWA) installation."
   },
   {
     "mdn_url": "/en-US/docs/Web/API/IntegrityViolationReport",
@@ -20378,6 +20418,11 @@
     "mdn_url": "/en-US/docs/Web/API/Navigator/ink",
     "pageType": "web-api-instance-property",
     "summary": "The ink read-only property of the Navigator interface returns an Ink object for the current document, providing access to Ink API functionality."
+  },
+  {
+    "mdn_url": "/en-US/docs/Web/API/Navigator/install",
+    "pageType": "web-api-instance-method",
+    "summary": "The navigator.install() method instructs the browser to install a progressive web app (PWA), provided it is eligible to be installed. This can be an app from which the method is called, or an app located in a different location on the same origin or another origin."
   },
   {
     "mdn_url": "/en-US/docs/Web/API/Navigator/javaEnabled",
@@ -24030,24 +24075,9 @@
     "summary": "The PushManager.getSubscription() method of the PushManager interface retrieves an existing push subscription."
   },
   {
-    "mdn_url": "/en-US/docs/Web/API/PushManager/hasPermission",
-    "pageType": "web-api-instance-method",
-    "summary": "The PushManager.hasPermission() method of the PushManager interface returns a Promise that resolves to the PushPermissionStatus of the requesting webapp, which will be one of granted, denied, or default."
-  },
-  {
     "mdn_url": "/en-US/docs/Web/API/PushManager/permissionState",
     "pageType": "web-api-instance-method",
     "summary": "The permissionState() method of the\nPushManager interface returns a Promise that resolves to a\nstring indicating the permission state of the push manager. Possible\nvalues are 'prompt', 'denied', or 'granted'."
-  },
-  {
-    "mdn_url": "/en-US/docs/Web/API/PushManager/register",
-    "pageType": "web-api-instance-method",
-    "summary": "The register method is used to ask the system to request\na new endpoint for notifications."
-  },
-  {
-    "mdn_url": "/en-US/docs/Web/API/PushManager/registrations",
-    "pageType": "web-api-instance-method",
-    "summary": "The registrations method is used to ask the system about\nexisting push endpoint registrations."
   },
   {
     "mdn_url": "/en-US/docs/Web/API/PushManager/subscribe",
@@ -24058,11 +24088,6 @@
     "mdn_url": "/en-US/docs/Web/API/PushManager/supportedContentEncodings_static",
     "pageType": "web-api-static-property",
     "summary": "The supportedContentEncodings read-only static property of the PushManager interface returns an array of supported content codings that can be used to encrypt the payload of a push message."
-  },
-  {
-    "mdn_url": "/en-US/docs/Web/API/PushManager/unregister",
-    "pageType": "web-api-instance-method",
-    "summary": "The unregister() method was used to ask the system to\nunregister and delete the specified endpoint."
   },
   {
     "mdn_url": "/en-US/docs/Web/API/PushMessageData",
@@ -26522,7 +26547,7 @@
   {
     "mdn_url": "/en-US/docs/Web/API/RTCPeerConnection/setConfiguration",
     "pageType": "web-api-instance-method",
-    "summary": "The setConfiguration() method of the RTCPeerConnection interface sets the current configuration of the connection based on the values included in the specified object.\nThis lets you change the ICE servers used by the connection and which transport policies to use."
+    "summary": "The setConfiguration() method of the RTCPeerConnection interface sets the current configuration of the connection based on the values included in the specified object.\nThis is most often used to change the ICE servers that the connection uses."
   },
   {
     "mdn_url": "/en-US/docs/Web/API/RTCPeerConnection/setIdentityProvider",
@@ -34347,7 +34372,7 @@
   {
     "mdn_url": "/en-US/docs/Web/API/UserActivation",
     "pageType": "web-api-interface",
-    "summary": "The UserActivation interface provides information about whether a user is currently interacting with the page, or has completed an interaction since page load."
+    "summary": "The UserActivation interface indicates whether a user is currently interacting with the page or has interacted with it (or a previous page on the same origin) at some point."
   },
   {
     "mdn_url": "/en-US/docs/Web/API/UserActivation/hasBeenActive",
@@ -41032,17 +41057,7 @@
   {
     "mdn_url": "/en-US/docs/Web/CSS/Reference/Properties/background-repeat",
     "pageType": "css-property",
-    "summary": "The background-repeat CSS shorthand property sets how background images are repeated. A background image can be repeated along the horizontal and vertical axes, or not repeated at all."
-  },
-  {
-    "mdn_url": "/en-US/docs/Web/CSS/Reference/Properties/background-repeat-x",
-    "pageType": "css-property",
-    "summary": "The background-repeat-x CSS property sets how background images are repeated, or not, along the horizontal axis."
-  },
-  {
-    "mdn_url": "/en-US/docs/Web/CSS/Reference/Properties/background-repeat-y",
-    "pageType": "css-property",
-    "summary": "The background-repeat-y CSS property sets how background images are repeated, or not, along the vertical axis."
+    "summary": "The background-repeat CSS property sets how background images are repeated. A background image can be repeated along the horizontal and vertical axes, or not repeated at all."
   },
   {
     "mdn_url": "/en-US/docs/Web/CSS/Reference/Properties/background-size",
@@ -41548,6 +41563,11 @@
     "mdn_url": "/en-US/docs/Web/CSS/Reference/Properties/column-rule-color",
     "pageType": "css-property",
     "summary": "The column-rule-color CSS property defines the colors of the lines drawn between columns in multi-column grid, flex, and multi-col layouts."
+  },
+  {
+    "mdn_url": "/en-US/docs/Web/CSS/Reference/Properties/column-rule-inset",
+    "pageType": "css-property",
+    "summary": "The column-rule-inset shorthand CSS property can be used to offset all column rule segment cap and junction endpoints to the same or different values."
   },
   {
     "mdn_url": "/en-US/docs/Web/CSS/Reference/Properties/column-rule-inset-cap",
@@ -42862,7 +42882,7 @@
   {
     "mdn_url": "/en-US/docs/Web/CSS/Reference/Properties/quotes",
     "pageType": "css-property",
-    "summary": "The CSS quotes property sets how the browser should render quotation marks that are automatically added to the HTML <q> element or added using the open-quotes or close-quotes (or omitted using the no-open-quote and no-close-quote) values of the of the CSS content property."
+    "summary": "The CSS quotes property sets the quotation marks that the browser uses for the open-quote or close-quote keyword values of the CSS content property."
   },
   {
     "mdn_url": "/en-US/docs/Web/CSS/Reference/Properties/r",
@@ -42913,6 +42933,11 @@
     "mdn_url": "/en-US/docs/Web/CSS/Reference/Properties/row-rule-color",
     "pageType": "css-property",
     "summary": "The row-rule-color CSS property defines the colors of the lines drawn between rows in multi-row grid, flex, and multi-col layouts."
+  },
+  {
+    "mdn_url": "/en-US/docs/Web/CSS/Reference/Properties/row-rule-inset",
+    "pageType": "css-property",
+    "summary": "The row-rule-inset shorthand CSS property can be used to offset all row rule segment cap and junction endpoints to the same or different values."
   },
   {
     "mdn_url": "/en-US/docs/Web/CSS/Reference/Properties/row-rule-inset-cap",
@@ -42967,7 +42992,7 @@
   {
     "mdn_url": "/en-US/docs/Web/CSS/Reference/Properties/ruby-overhang",
     "pageType": "css-property",
-    "summary": "The ruby-overhang CSS property specifies whether or not a <ruby> annotation overhangs any surrounding text."
+    "summary": "The ruby-overhang CSS property specifies whether or not a <ruby> annotation is permitted to overhang any surrounding text."
   },
   {
     "mdn_url": "/en-US/docs/Web/CSS/Reference/Properties/ruby-position",
