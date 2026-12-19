@@ -6,6 +6,7 @@ removals {
     // it is typed as, so keeping it would reference a type that is not emitted.
     // A global `browser` here would also clash with WebExtension typings such
     // as @types/firefox-webext-browser, which declare it themselves.
+    // Tracking removal: https://github.com/uhyo/TypeScript-Baseline-Types/issues/44
     property browser
   }
 }
