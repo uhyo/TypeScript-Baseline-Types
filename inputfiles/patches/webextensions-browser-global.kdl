@@ -1,0 +1,11 @@
+removals {
+  interface Window {
+    // The WebExtensions `browser` global only exists in extension contexts
+    // (extension pages and content scripts), never on a regular web page.
+    // BCD tracks Window.browser since 8.1.14, but not the `Browser` interface
+    // it is typed as, so keeping it would reference a type that is not emitted.
+    // A global `browser` here would also clash with WebExtension typings such
+    // as @types/firefox-webext-browser, which declare it themselves.
+    property browser
+  }
+}
