@@ -2099,7 +2099,7 @@ declare var Blob: {
 
 interface Body {
     /**
-     * The **`body`** read-only property of the Request interface contains a ReadableStream with the body contents that have been added to the request. Note that a request using the GET or HEAD method cannot have a body and null is returned in these cases.
+     * The **`body`** read-only property of the Request interface returns a ReadableStream containing the body of the request, or null if the request has no body.
      *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Request/body)
      */
@@ -9067,8 +9067,6 @@ interface PerformanceResourceTiming extends PerformanceEntry {
      */
     readonly transferSize: number;
     readonly workerCacheLookupStart: DOMHighResTimeStamp;
-    readonly workerFinalRouterSource: string;
-    readonly workerMatchedRouterSource: string;
     readonly workerRouterEvaluationStart: DOMHighResTimeStamp;
     /**
      * The **`workerStart`** read-only property of the PerformanceResourceTiming interface returns a DOMHighResTimeStamp immediately before dispatching the FetchEvent if a Service Worker thread is already running, or immediately before starting the Service Worker thread if it is not already running. If the resource is not intercepted by a Service Worker the property will always return 0.
@@ -9989,7 +9987,7 @@ interface Request extends Body {
      */
     readonly destination: RequestDestination;
     /**
-     * The **`duplex`** read-only property of the Request interface returns the duplex mode of the request, which determines whether the browser must send the entire request before processing the response.
+     * The **`duplex`** read-only property of the Request interface returns the duplex mode of the request.
      *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Request/duplex)
      */
@@ -10007,7 +10005,7 @@ interface Request extends Body {
      */
     readonly integrity: string;
     /**
-     * The **`keepalive`** read-only property of the Request interface contains the request's keepalive setting (true or false), which indicates whether the browser will keep the associated request alive if the page that initiated it is unloaded before the request is complete.
+     * The **`keepalive`** read-only property of the Request interface returns a boolean that indicates whether the browser keeps the request alive if the page that started it is unloaded before the request completes.
      *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Request/keepalive)
      */

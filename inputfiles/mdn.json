@@ -1255,6 +1255,11 @@
     "summary": "The read-only currentTime property of the AudioWorkletGlobalScope interface returns a double that represents the ever-increasing context time of the audio block being processed. It is equal to the currentTime property of the BaseAudioContext the worklet belongs to."
   },
   {
+    "mdn_url": "/en-US/docs/Web/API/AudioWorkletGlobalScope/performance",
+    "pageType": "web-api-instance-property",
+    "summary": "The performance read-only property of the AudioWorkletGlobalScope interface returns a WorkletPerformance object, which audio worklet code can use to get high resolution timestamps."
+  },
+  {
     "mdn_url": "/en-US/docs/Web/API/AudioWorkletGlobalScope/port",
     "pageType": "web-api-instance-property",
     "summary": "The port read-only property of the AudioWorkletGlobalScope interface returns a MessagePort object that can be used to send and receive messages between the main thread and the associated AudioWorklet."
@@ -10277,7 +10282,7 @@
   {
     "mdn_url": "/en-US/docs/Web/API/FileSystemFileHandle/getFile",
     "pageType": "web-api-instance-method",
-    "summary": "The getFile() method of the\nFileSystemFileHandle interface returns a Promise which resolves to a\nFile object representing the state on disk of the entry represented by the handle."
+    "summary": "The getFile() method of the\nFileSystemFileHandle interface returns a Promise which resolves to a File object representing the state on disk of the entry represented by the handle."
   },
   {
     "mdn_url": "/en-US/docs/Web/API/FileSystemHandle",
@@ -13237,17 +13242,17 @@
   {
     "mdn_url": "/en-US/docs/Web/API/HTMLElement/drag_event",
     "pageType": "web-api-event",
-    "summary": "The drag event is fired repeatedly as an element or text selection is being dragged by the user. The firing frequency depends on the browser, operating system, and pointer movement; do not rely on a fixed interval."
+    "summary": "The drag event of the HTMLElement interface is fired repeatedly while the user drags an element or a text selection. It is fired at the element being dragged, or for a text selection, at the text node where the drag started."
   },
   {
     "mdn_url": "/en-US/docs/Web/API/HTMLElement/dragend_event",
     "pageType": "web-api-event",
-    "summary": "The dragend event is fired when a drag operation ends (by releasing a mouse button or hitting the escape key)."
+    "summary": "The dragend event of the HTMLElement interface is fired when a drag operation ends (by releasing a mouse button or hitting the escape key). It is fired at the element being dragged, or for a text selection, at the text node where the drag started."
   },
   {
     "mdn_url": "/en-US/docs/Web/API/HTMLElement/dragenter_event",
     "pageType": "web-api-event",
-    "summary": "The dragenter event is fired when a dragged element or text selection enters a valid drop target. The target object is the immediate user selection (the element directly indicated by the user as the drop target), or the <body> element."
+    "summary": "The dragenter event of the HTMLElement interface is fired when a dragged element or a text selection enters a valid drop target. The target object is the immediate user selection (the element directly indicated by the user as the drop target), or the <body> element."
   },
   {
     "mdn_url": "/en-US/docs/Web/API/HTMLElement/draggable",
@@ -13257,22 +13262,22 @@
   {
     "mdn_url": "/en-US/docs/Web/API/HTMLElement/dragleave_event",
     "pageType": "web-api-event",
-    "summary": "The dragleave event is fired when a dragged element or text selection leaves a valid drop target."
+    "summary": "The dragleave event of the HTMLElement interface is fired when a dragged element or a text selection leaves a valid drop target. It is fired at the drop target that is being left."
   },
   {
     "mdn_url": "/en-US/docs/Web/API/HTMLElement/dragover_event",
     "pageType": "web-api-event",
-    "summary": "The dragover event is fired repeatedly when an element or text selection is being dragged over a potential drop target."
+    "summary": "The dragover event of the HTMLElement interface is fired repeatedly when an element or a text selection is being dragged over a potential drop target. It is fired at that drop target."
   },
   {
     "mdn_url": "/en-US/docs/Web/API/HTMLElement/dragstart_event",
     "pageType": "web-api-event",
-    "summary": "The dragstart event is fired when the user starts dragging an element or text selection."
+    "summary": "The dragstart event of the HTMLElement interface is fired when the user starts dragging an element or a text selection. It is fired at the element being dragged, or for a text selection, at the text node where the drag started."
   },
   {
     "mdn_url": "/en-US/docs/Web/API/HTMLElement/drop_event",
     "pageType": "web-api-event",
-    "summary": "The drop event is fired when an element or text selection is dropped on a valid drop target. To ensure that the drop event always fires as expected, you should always include a preventDefault() call in the part of your code which handles the dragover event."
+    "summary": "The drop event of the HTMLElement interface is fired when an element or a text selection is dropped on a valid drop target. It is fired at that drop target. To ensure that the drop event always fires as expected, you should always include a preventDefault() call in the part of your code which handles the dragover event."
   },
   {
     "mdn_url": "/en-US/docs/Web/API/HTMLElement/editContext",
@@ -13293,6 +13298,16 @@
     "mdn_url": "/en-US/docs/Web/API/HTMLElement/focus",
     "pageType": "web-api-instance-method",
     "summary": "The HTMLElement.focus() method sets focus on the specified element, if it can be focused.\nThe focused element is the element that will receive keyboard and similar events by default."
+  },
+  {
+    "mdn_url": "/en-US/docs/Web/API/HTMLElement/headingOffset",
+    "pageType": "web-api-instance-property",
+    "summary": "The headingOffset property of the HTMLElement interface represents the number of levels by which the element increases the computed heading level of the heading elements inside it."
+  },
+  {
+    "mdn_url": "/en-US/docs/Web/API/HTMLElement/headingReset",
+    "pageType": "web-api-instance-property",
+    "summary": "The headingReset property of the HTMLElement interface represents whether the element stops the heading offsets of its ancestor elements from applying to the heading elements inside it."
   },
   {
     "mdn_url": "/en-US/docs/Web/API/HTMLElement/hidden",
@@ -21692,7 +21707,7 @@
   {
     "mdn_url": "/en-US/docs/Web/API/OverconstrainedError/OverconstrainedError",
     "pageType": "web-api-constructor",
-    "summary": "The OverconstrainedError() constructor\ncreates a new OverconstrainedError object which indicates that the set of\ndesired capabilities for the current MediaStreamTrack cannot currently be\nmet. When this event is thrown on a MediaStreamTrack, it is muted until\neither the current constraints can be established or until satisfiable constraints are\napplied."
+    "summary": "The OverconstrainedError() constructor creates a new OverconstrainedError object which indicates that the set of desired capabilities for the current MediaStreamTrack cannot currently be met.\nWhen this event is thrown on a MediaStreamTrack, it is muted until either the current constraints can be established or until satisfiable constraints are applied."
   },
   {
     "mdn_url": "/en-US/docs/Web/API/OVR_multiview2",
@@ -24202,7 +24217,7 @@
   {
     "mdn_url": "/en-US/docs/Web/API/Range",
     "pageType": "web-api-interface",
-    "summary": "The Range interface represents a fragment of a document that can contain nodes and parts of text nodes."
+    "summary": "The Range interface of the DOM represents a range of content in a document. The browser adjusts a range's start and end as the DOM changes, so that it stays matched to the content."
   },
   {
     "mdn_url": "/en-US/docs/Web/API/Range/cloneContents",
@@ -24622,7 +24637,7 @@
   {
     "mdn_url": "/en-US/docs/Web/API/Request/body",
     "pageType": "web-api-instance-property",
-    "summary": "The body read-only property of the Request\ninterface contains a ReadableStream with the body contents\nthat have been added to the request. Note that a request using the\nGET or HEAD method cannot have a body\nand null is returned in these cases."
+    "summary": "The body read-only property of the Request interface returns a ReadableStream containing the body of the request, or null if the request has no body."
   },
   {
     "mdn_url": "/en-US/docs/Web/API/Request/bodyUsed",
@@ -24657,7 +24672,7 @@
   {
     "mdn_url": "/en-US/docs/Web/API/Request/duplex",
     "pageType": "web-api-instance-property",
-    "summary": "The duplex read-only property of the Request interface returns the duplex mode of the request, which determines whether the browser must send the entire request before processing the response."
+    "summary": "The duplex read-only property of the Request interface returns the duplex mode of the request."
   },
   {
     "mdn_url": "/en-US/docs/Web/API/Request/formData",
@@ -24692,7 +24707,7 @@
   {
     "mdn_url": "/en-US/docs/Web/API/Request/keepalive",
     "pageType": "web-api-instance-property",
-    "summary": "The keepalive read-only property of the Request interface contains the request's keepalive setting (true or false), which indicates whether the browser will keep the associated request alive if the page that initiated it is unloaded before the request is complete."
+    "summary": "The keepalive read-only property of the Request interface returns a boolean that indicates whether the browser keeps the request alive if the page that started it is unloaded before the request completes."
   },
   {
     "mdn_url": "/en-US/docs/Web/API/Request/method",
@@ -29167,7 +29182,7 @@
   {
     "mdn_url": "/en-US/docs/Web/API/StaticRange",
     "pageType": "web-api-interface",
-    "summary": "The DOM StaticRange interface extends AbstractRange to provide a method to specify a range of content in the DOM whose contents don't update to reflect changes which occur within the DOM tree."
+    "summary": "The StaticRange interface of the DOM represents a fixed range of content in a document: its start and end stay the same, even if the document changes."
   },
   {
     "mdn_url": "/en-US/docs/Web/API/StaticRange/StaticRange",
@@ -36087,7 +36102,7 @@
   {
     "mdn_url": "/en-US/docs/Web/API/WebGL2RenderingContext/clearBuffer",
     "pageType": "web-api-instance-method",
-    "summary": "The WebGL2RenderingContext.clearBuffer[fiuv]() methods of\nthe WebGL 2 API clear buffers from the\ncurrently bound framebuffer."
+    "summary": "The WebGL2RenderingContext.clearBuffer[fiuv]() methods of the WebGL 2 API clear buffers from the currently bound framebuffer."
   },
   {
     "mdn_url": "/en-US/docs/Web/API/WebGL2RenderingContext/clientWaitSync",
@@ -36267,7 +36282,7 @@
   {
     "mdn_url": "/en-US/docs/Web/API/WebGL2RenderingContext/getUniformBlockIndex",
     "pageType": "web-api-instance-method",
-    "summary": "The WebGL2RenderingContext.getUniformBlockIndex() method\nof the WebGL 2 API retrieves the index of\na uniform block within a WebGLProgram."
+    "summary": "The WebGL2RenderingContext.getUniformBlockIndex() method of the WebGL 2 API retrieves the index of a uniform block within a WebGLProgram."
   },
   {
     "mdn_url": "/en-US/docs/Web/API/WebGL2RenderingContext/getUniformIndices",
@@ -39095,6 +39110,16 @@
     "summary": "The WorkletGlobalScope interface is an abstract class that specific worklet scope classes inherit from. Each WorkletGlobalScope defines a new global environment."
   },
   {
+    "mdn_url": "/en-US/docs/Web/API/WorkletPerformance",
+    "pageType": "web-api-interface",
+    "summary": "The WorkletPerformance interface of the Performance API provides high resolution timestamps to code that runs in an audio worklet."
+  },
+  {
+    "mdn_url": "/en-US/docs/Web/API/WorkletPerformance/now",
+    "pageType": "web-api-instance-method",
+    "summary": "The now() method of the WorkletPerformance interface returns a high resolution timestamp, which is the number of milliseconds since the time origin of the window that created the audio worklet."
+  },
+  {
     "mdn_url": "/en-US/docs/Web/API/WorkletSharedStorage",
     "pageType": "web-api-interface",
     "summary": "The WorkletSharedStorage interface of the Shared Storage API represents the shared storage for a particular origin within a worklet context."
@@ -40132,7 +40157,7 @@
   {
     "mdn_url": "/en-US/docs/Web/API/XRReferenceSpace",
     "pageType": "web-api-interface",
-    "summary": "The WebXR Device API's XRReferenceSpace interface describes the coordinate system for a specific tracked entity or object within the virtual world using a specified tracking behavior. The tracking behavior is defined by the selected reference space type. It expands upon the base class, XRSpace, by adding support for several different tracking behaviors as well as to request a new reference space which describes the offset transform between the tracked object and another location in the world."
+    "summary": "The WebXR Device API's XRReferenceSpace interface describes the coordinate system for a specific tracked entity or object within the virtual world using a specified tracking behavior. The tracking behavior is defined by the reference space type passed to XRSession.requestReferenceSpace() when the reference space is created."
   },
   {
     "mdn_url": "/en-US/docs/Web/API/XRReferenceSpace/getOffsetReferenceSpace",
@@ -40317,7 +40342,7 @@
   {
     "mdn_url": "/en-US/docs/Web/API/XRSession/requestReferenceSpace",
     "pageType": "web-api-instance-method",
-    "summary": "The requestReferenceSpace() method of the\nXRSession interface returns a Promise that resolves with\nan instance of either XRReferenceSpace\nor XRBoundedReferenceSpace as appropriate given the type of reference\nspace requested."
+    "summary": "The requestReferenceSpace() method of the XRSession interface returns a Promise that resolves with an instance of either XRReferenceSpace or XRBoundedReferenceSpace as appropriate given the type of reference space requested."
   },
   {
     "mdn_url": "/en-US/docs/Web/API/XRSession/select_event",
