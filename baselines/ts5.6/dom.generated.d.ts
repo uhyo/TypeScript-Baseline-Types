@@ -2536,6 +2536,7 @@ interface RTCTransportStats extends RTCStats {
     selectedCandidatePairChanges?: number;
     selectedCandidatePairId?: string;
     srtpCipher?: string;
+    tlsGroup?: number;
     tlsVersion?: string;
 }
 
@@ -2862,6 +2863,7 @@ interface SpeechSynthesisEventInit extends EventInit {
 }
 
 interface StartViewTransitionOptions {
+    shadowRoots?: ShadowRoot[];
     types?: string[] | null;
     update?: ViewTransitionUpdateCallback | null;
 }
@@ -5489,7 +5491,7 @@ declare var BlobEvent: {
 
 interface Body {
     /**
-     * The **`body`** read-only property of the Request interface contains a ReadableStream with the body contents that have been added to the request. Note that a request using the GET or HEAD method cannot have a body and null is returned in these cases.
+     * The **`body`** read-only property of the Request interface returns a ReadableStream containing the body of the request, or null if the request has no body.
      *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Request/body)
      */
@@ -18656,7 +18658,9 @@ interface HTMLElement extends Element, ElementCSSInlineStyle, ElementContentEdit
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLElement/draggable)
      */
     draggable: boolean;
+    /** The **`headingOffset`** property of the HTMLElement interface represents the number of levels by which the element increases the computed heading level of the heading elements inside it. */
     headingOffset: number;
+    /** The **`headingReset`** property of the HTMLElement interface represents whether the element stops the heading offsets of its ancestor elements from applying to the heading elements inside it. */
     headingReset: boolean;
     /**
      * The HTMLElement property **`hidden`** reflects the value of the element's hidden attribute.
@@ -24314,12 +24318,6 @@ interface LargestContentfulPaint extends PerformanceEntry, PaintTimingMixin {
      */
     readonly loadTime: DOMHighResTimeStamp;
     /**
-     * The **`renderTime`** read-only property of the LargestContentfulPaint interface represents the time that the element was rendered to the screen.
-     *
-     * [MDN Reference](https://developer.mozilla.org/docs/Web/API/LargestContentfulPaint/renderTime)
-     */
-    readonly renderTime: DOMHighResTimeStamp;
-    /**
      * The **`size`** read-only property of the LargestContentfulPaint interface returns the intrinsic size of the element that is the largest contentful paint.
      *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/LargestContentfulPaint/size)
@@ -27979,6 +27977,8 @@ interface PaintTimingMixin {
     readonly paintTime: DOMHighResTimeStamp;
     /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/InteractionContentfulPaint/presentationTime) */
     readonly presentationTime: DOMHighResTimeStamp | null;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/LargestContentfulPaint/renderTime) */
+    readonly renderTime: DOMHighResTimeStamp;
 }
 
 /**
@@ -29100,8 +29100,6 @@ interface PerformanceResourceTiming extends PerformanceEntry {
      */
     readonly transferSize: number;
     readonly workerCacheLookupStart: DOMHighResTimeStamp;
-    readonly workerFinalRouterSource: string;
-    readonly workerMatchedRouterSource: string;
     readonly workerRouterEvaluationStart: DOMHighResTimeStamp;
     /**
      * The **`workerStart`** read-only property of the PerformanceResourceTiming interface returns a DOMHighResTimeStamp immediately before dispatching the FetchEvent if a Service Worker thread is already running, or immediately before starting the Service Worker thread if it is not already running. If the resource is not intercepted by a Service Worker the property will always return 0.
@@ -31202,7 +31200,7 @@ declare var RadioNodeList: {
 };
 
 /**
- * The **`Range`** interface represents a fragment of a document that can contain nodes and parts of text nodes.
+ * The **`Range`** interface of the DOM represents a range of content in a document. The browser adjusts a range's start and end as the DOM changes, so that it stays matched to the content.
  *
  * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Range)
  */
@@ -31704,7 +31702,7 @@ interface Request extends Body {
      */
     readonly destination: RequestDestination;
     /**
-     * The **`duplex`** read-only property of the Request interface returns the duplex mode of the request, which determines whether the browser must send the entire request before processing the response.
+     * The **`duplex`** read-only property of the Request interface returns the duplex mode of the request.
      *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Request/duplex)
      */
@@ -31722,7 +31720,7 @@ interface Request extends Body {
      */
     readonly integrity: string;
     /**
-     * The **`keepalive`** read-only property of the Request interface contains the request's keepalive setting (true or false), which indicates whether the browser will keep the associated request alive if the page that initiated it is unloaded before the request is complete.
+     * The **`keepalive`** read-only property of the Request interface returns a boolean that indicates whether the browser keeps the request alive if the page that started it is unloaded before the request completes.
      *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Request/keepalive)
      */
@@ -37427,7 +37425,7 @@ declare var SpeechSynthesisVoice: {
 };
 
 /**
- * The DOM **`StaticRange`** interface extends AbstractRange to provide a method to specify a range of content in the DOM whose contents don't update to reflect changes which occur within the DOM tree.
+ * The **`StaticRange`** interface of the DOM represents a fixed range of content in a document: its start and end stay the same, even if the document changes.
  *
  * [MDN Reference](https://developer.mozilla.org/docs/Web/API/StaticRange)
  */
